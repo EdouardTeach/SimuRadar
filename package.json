@@ -1,19 +1,20 @@
 {
   "name": "simuradar-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "SimuRadar — simulateur et générateur radar maritime",
   "author": {
   "name": "EdouardTeach",
   "email": "edouardteach@users.noreply.github.com"
 },
-  "license": "UNLICENSED",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --publish never",
-    "dist:linux": "electron-builder --linux AppImage deb --publish never",
-    "dist:win": "electron-builder --win nsis portable --publish never",
-    "dist:mac": "electron-builder --mac dmg zip --publish never"
+    "sync:app": "node -e \"const fs=require('fs');for(const f of ['index.html','generator.html','coast_data.js','favicon-radar.png','favicon-carte.png'])fs.copyFileSync(f,'app/'+f)\"",
+    "start": "npm run sync:app && electron .",
+    "dist": "npm run sync:app && electron-builder --publish never",
+    "dist:linux": "npm run sync:app && electron-builder --linux AppImage deb --publish never",
+    "dist:win": "npm run sync:app && electron-builder --win nsis portable --publish never",
+    "dist:mac": "npm run sync:app && electron-builder --mac dmg zip --publish never"
   },
   "devDependencies": {
     "electron": "^37.2.6",

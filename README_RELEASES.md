@@ -1,11 +1,12 @@
 # Publier SimuRadar pour ordinateur
 
-Ce dépôt contient l’enveloppe Electron et le générateur de scénarios. Avant une publication, ajoutez les fichiers web du projet dans le dossier `app/` :
+Ce dépôt contient l’enveloppe Electron, le simulateur et le générateur de scénarios. Avant une publication, vérifiez que les fichiers web du projet sont synchronisés dans le dossier `app/` (via `npm run sync:app`) :
 
 - `app/index.html` : le simulateur radar principal ;
-- `app/generator.html` : le générateur de scénarios (la version fournie est déjà copiée ici).
+- `app/generator.html` : le générateur de scénarios ;
+- `app/coast_data.js`, `app/favicon-radar.png`, `app/favicon-carte.png` : ressources locales associées.
 
-Copiez aussi dans `app/` les ressources locales réellement utilisées par ces pages (images, données JSON, scripts, feuilles de style, etc.) en conservant leurs chemins relatifs. Le kit actuel contient une page de remplacement `app/index.html` parce que le fichier du simulateur n’était pas disponible. Remplacez-la par le véritable simulateur avant de publier.
+Copiez aussi dans `app/` toute nouvelle ressource locale réellement utilisée par ces pages (images, données JSON, scripts, feuilles de style, etc.) en conservant leurs chemins relatifs. Les scripts `npm start` et `npm run dist*` exécutent automatiquement `npm run sync:app` avant de lancer Electron ou `electron-builder`.
 
 ## Créer une version
 

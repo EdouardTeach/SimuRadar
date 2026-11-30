@@ -56,6 +56,7 @@ td.ok{color:var(--green)}
 .settings .measure-stack .measure-control{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
 .settings .measure-stack .measure-control label{display:block;margin:0}
 .settings .measure-stack .measure-control button{width:auto;margin:0;min-width:96px}
+.settings .measure-stack .index-measure-control{grid-template-columns:minmax(0,1fr) 110px;align-items:center}.settings .index-measure-fields{display:grid;gap:7px;min-width:0}
 .settings .measure-control{min-width:0}
 .settings .measure-control label{display:block}
 .settings .measure-control input{min-width:0}
@@ -1985,8 +1986,14 @@ body:not(.theme-classic) #indexLinesToggle.measure-toggle.is-on,body:not(.theme-
         <label>EBL (°)<input id="ebl" type="number" min="0" max="360" step="0.1" value="0.0" inputmode="decimal"></label>
         <button id="eblToggle" class="measure-toggle is-off" type="button" aria-pressed="false">EBL OFF</button>
       </div>
-      <div class="measure-control index-measure-control"><label>Parallèle index · espacement depuis OWN (NM)<input id="indexLinesSpacing" type="number" min="0.1" max="24" step="0.1" value="1.0"></label><button id="indexLinesToggle" class="measure-toggle is-off" type="button" aria-pressed="false">Index OFF</button></div>
-      <label>Parallèle index · angle EBL (°)<input id="indexLineAngle" type="text" inputmode="decimal" value="0.0" autocomplete="off"></label><span id="indexLinesValues" class="help" aria-live="polite">Parallèle index désactivé</span>
+      <div class="measure-control index-measure-control">
+        <div class="index-measure-fields">
+          <label for="indexLinesSpacing">Espacement depuis OWN (NM)<input id="indexLinesSpacing" type="number" min="0.1" max="24" step="0.1" value="1.0"></label>
+          <label for="indexLineAngle">Angle du parallèle index (°)<input id="indexLineAngle" type="number" min="0" max="359.9" step="0.1" value="0.0" inputmode="decimal" autocomplete="off"></label>
+        </div>
+        <button id="indexLinesToggle" class="measure-toggle is-off" type="button" aria-pressed="false">Index OFF</button>
+      </div>
+      <span id="indexLinesValues" class="help" aria-live="polite" hidden>Parallèle index désactivé</span>
     </div>
     <label>Décalage centre X (NM)<input id="offsetX" type="number" step=".1" value="0.0"></label>
     <label>Décalage centre Y (NM)<input id="offsetY" type="number" step=".1" value="0.0"></label>
@@ -2119,6 +2126,9 @@ body:not(.theme-classic) #indexLinesToggle.measure-toggle.is-on,body:not(.theme-
 </div></div>
 <div id="v8-compat" hidden aria-hidden="true"><canvas id="editor"></canvas><div id="shipList"></div><div id="selectedInfo"></div><input id="editCourse"><input id="editSpeed"><select id="editType"></select></div>
 <script>
+/* Cache pluie initialisé avant tout render synchrone. */
+const rainSpriteCache=new WeakMap();
+
 /* Architecture interne monofichier : palettes, état du simulateur, modèles radar, rendu PPI, commandes, exercices et interactions. Les fonctions majeures sont documentées au fil du code. */
 const THEME = {
     bg: '#111518', gradOuter: '#111518', gradInner: '#242a2f',
@@ -4074,22 +4084,79 @@ function drawBalises(ctx,state,cx,cy,R){
     ctx.restore();
   }
 }
+/* Sprite pluie mémoïsé en coordonnées locales : en navigation, seul son point d'ancrage
+   bouge. On évite ainsi de refaire le ray-casting de chaque pixel à chaque frame. */
 function drawRainZones(x,state,cx,cy,R){
+  // Le rendu peut être demandé avant l'initialisation complète (ou avec une scène invalide).
+  if(!x||!state||!state.own||![cx,cy,R,state.own.x,state.own.y,state.scale].every(Number.isFinite)||R<=0||state.scale<=0)return;
   const list=Array.isArray(state.rainZones)?state.rainZones:[];
   if(!list.length)return;
   x.save();
-  list.forEach(z/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} z Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{
-    if(!rainZoneVisible(z,state))return;/* zone masquée : totalement invisible */
-    const pts=Array.isArray(z.points)?z.points:[];
-    if(pts.length<3)return;
-    const screenPts=pts.map(p/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} p Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>screenPoint(p[0]-state.own.x,p[1]-state.own.y,state,cx,cy,R));
-    /* FTC par profondeur au bord : front toujours visible, cœur affaibli graduellement. */
-    const intensity=Math.max(0,Math.min(100,+z.intensity||0)),fillAlpha=Math.floor(28+intensity*.22),strokeAlpha=Math.floor(110+intensity*.6).toString(16).padStart(2,'0');
-    const enh=enhancementPx(state,screenPts.reduce((a,p)=>a+p[0],0)/screenPts.length,screenPts.reduce((a,p)=>a+p[1],0)/screenPts.length,cx,cy,R);
-    const minX=Math.floor(Math.min(...screenPts.map(p=>p[0]))),maxX=Math.ceil(Math.max(...screenPts.map(p=>p[0]))),minY=Math.floor(Math.min(...screenPts.map(p=>p[1]))),maxY=Math.ceil(Math.max(...screenPts.map(p=>p[1]))),sw=Math.max(1,maxX-minX),sh=Math.max(1,maxY-minY);
-    const local=screenPts.map(p=>[p[0]-minX,p[1]-minY]),sprite=document.createElement('canvas');sprite.width=sw;sprite.height=sh;const sc=sprite.getContext('2d'),image=sc.createImageData(sw,sh),hex=(THEME.echo||'#ffd84a').slice(1),rgb=[parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16)],ac=Math.max(0,Math.min(100,+state.settings?.rain||0));
-    for(let py=0;py<sh;py++)for(let px=0;px<sw;px++){if(!pointInRainZone({points:local},px+.5,py+.5))continue;let depth=Infinity;for(let k=0;k<local.length;k++){const a=local[k],b=local[(k+1)%local.length],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((px+.5-a[0])*dx+(py+.5-a[1])*dy)/(dx*dx+dy*dy||1)));depth=Math.min(depth,Math.min(1,Math.hypot(px+.5-a[0]-t*dx,py+.5-a[1]-t*dy)/(Math.min(sw,sh)*.22||1)))}const o=(py*sw+px)*4;image.data[o]=rgb[0];image.data[o+1]=rgb[1];image.data[o+2]=rgb[2];image.data[o+3]=Math.round(fillAlpha*rainPixelVisibility(depth,ac))}
-    sc.putImageData(image,0,0);x.drawImage(sprite,minX,minY);x.strokeStyle=THEME.echo+strokeAlpha;x.lineWidth=1.4+enh*2;x.shadowColor=THEME.echo;x.shadowBlur=Math.min(6,1+intensity/30);x.beginPath();screenPts.forEach((p,i)=>{i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.stroke();x.shadowBlur=0;
+  list.forEach(z=>{
+    if(!rainZoneVisible(z,state))return;
+    // Les imports JSON peuvent encore contenir {x,y}; la scène normalisée utilise [x,y].
+    const raw=Array.isArray(z.points)?z.points:[];
+    if(raw.length<3)return;
+    const pts=[];
+    for(const p of raw){
+      const px=Array.isArray(p)?Number(p[0]):Number(p?.x),py=Array.isArray(p)?Number(p[1]):Number(p?.y);
+      if(!Number.isFinite(px)||!Number.isFinite(py))return;
+      pts.push([px,py]);
+    }
+    let minWX=Infinity,maxWX=-Infinity,minWY=Infinity,maxWY=-Infinity;
+    for(const p of pts){minWX=Math.min(minWX,p[0]);maxWX=Math.max(maxWX,p[0]);minWY=Math.min(minWY,p[1]);maxWY=Math.max(maxWY,p[1]);}
+    const gapX=state.own.x<minWX?minWX-state.own.x:state.own.x>maxWX?state.own.x-maxWX:0;
+    const gapY=state.own.y<minWY?minWY-state.own.y:state.own.y>maxWY?state.own.y-maxWY:0;
+    const offset=ownOffset(state),visibleNm=state.scale+Math.hypot(offset[0],offset[1])+0.1;
+    if(gapX*gapX+gapY*gapY>visibleNm*visibleNm)return;
+    const ang=state.orient==='north'?0:state.orient==='course'?(state.cUpHeading??state.own.c):state.own.c;
+    const pxPerNm=R/Math.max(.01,state.scale), intensity=Math.max(0,Math.min(100,+z.intensity||0));
+    if(!Number.isFinite(pxPerNm)||pxPerNm<=0)return;
+    const ac=Math.max(0,Math.min(100,+state.settings?.rain||0)), color=THEME.echo||'#ffd84a';
+    /* Signature compacte : FNV-1a sur coordonnées arrondies, sans agréger les
+       coordonnées dans une chaîne. OWN n'est pas une entrée raster; l'ancrage est recalculé. */
+    let geomHash=2166136261;
+    for(const p of pts){
+      for(const v of p){
+        const rounded=Math.round(v*1e6)/1e6;
+        const token=String(rounded);
+        for(let i=0;i<token.length;i++){geomHash^=token.charCodeAt(i);geomHash=Math.imul(geomHash,16777619);}
+        geomHash^=124;geomHash=Math.imul(geomHash,16777619);
+      }
+    }
+    const roundedKeyNumber=v=>Number.isFinite(v)?String(Math.round(v*1e4)/1e4):'0';
+    const colorMode=typeof displayTheme==='string'?displayTheme:'modern';
+    const key=[pts.length,(geomHash>>>0).toString(16),roundedKeyNumber(pxPerNm),roundedKeyNumber(state.scale),roundedKeyNumber(R),roundedKeyNumber(Number(state.gain)||0),roundedKeyNumber(intensity),roundedKeyNumber(ac),colorMode,color].join('|');
+    let entry=rainSpriteCache.get(z);
+    const center=pts.reduce((a,p)=>[a[0]+p[0]/pts.length,a[1]+p[1]/pts.length],[0,0]);
+    if(!entry||entry.key!==key){
+      const local=pts.map(p=>[(p[0]-center[0])*pxPerNm,-(p[1]-center[1])*pxPerNm]);
+      let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+      for(const p of local){minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);}
+      minX=Math.floor(minX);maxX=Math.ceil(maxX);minY=Math.floor(minY);maxY=Math.ceil(maxY);
+      const rawW=Math.ceil(maxX-minX),rawH=Math.ceil(maxY-minY),MAX_SPRITE_DIM=4096,MAX_SPRITE_PIXELS=16777216;
+      if(!Number.isFinite(rawW)||!Number.isFinite(rawH)||rawW<=0||rawH<=0||rawW>MAX_SPRITE_DIM||rawH>MAX_SPRITE_DIM||rawW*rawH>MAX_SPRITE_PIXELS)return;
+      const sw=rawW,sh=rawH,poly=local.map(p=>[p[0]-minX,p[1]-minY]);
+      const sprite=document.createElement('canvas');sprite.width=sw;sprite.height=sh;
+      const sc=sprite.getContext('2d'),image=sc.createImageData(sw,sh),hex=color.slice(1),rgb=[parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16)],fillAlpha=Math.floor(28+intensity*.22),thickness=Math.min(sw,sh)*.22||1;
+      /* Raster points identical to the former screen-space algorithm; geometry is local. */
+      for(let py=0;py<sh;py++)for(let px=0;px<sw;px++){
+        if(!pointInRainZone({points:poly},px+.5,py+.5))continue;
+        let depth=Infinity;
+        for(let k=0;k<poly.length;k++){
+          const u=poly[k],v=poly[(k+1)%poly.length],dx=v[0]-u[0],dy=v[1]-u[1],t=Math.max(0,Math.min(1,((px+.5-u[0])*dx+(py+.5-u[1])*dy)/(dx*dx+dy*dy||1)));
+          depth=Math.min(depth,Math.min(1,Math.hypot(px+.5-u[0]-t*dx,py+.5-u[1]-t*dy)/thickness));
+        }
+        const o=(py*sw+px)*4;image.data[o]=rgb[0];image.data[o+1]=rgb[1];image.data[o+2]=rgb[2];image.data[o+3]=Math.round(fillAlpha*rainPixelVisibility(depth,ac));
+      }
+      sc.putImageData(image,0,0);entry={key,sprite,minX,minY,poly};rainSpriteCache.set(z,entry);
+    }
+    const [cxp,cyp]=screenPoint(center[0]-state.own.x,center[1]-state.own.y,state,cx,cy,R);
+    x.save();x.translate(cxp,cyp);x.rotate(-rad(ang));x.drawImage(entry.sprite,entry.minX,entry.minY);x.restore();
+    const screenPts=pts.map(p=>screenPoint(p[0]-state.own.x,p[1]-state.own.y,state,cx,cy,R));
+    const fillX=screenPts.reduce((a,p)=>a+p[0],0)/screenPts.length,fillY=screenPts.reduce((a,p)=>a+p[1],0)/screenPts.length;
+    const enh=enhancementPx(state,fillX,fillY,cx,cy,R),strokeAlpha=Math.floor(110+intensity*.6).toString(16).padStart(2,'0');
+    x.strokeStyle=color+strokeAlpha;x.lineWidth=1.4+enh*2;x.shadowColor=color;x.shadowBlur=Math.min(6,1+intensity/30);x.beginPath();screenPts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.stroke();x.shadowBlur=0;
   });
   x.restore();
 }
@@ -4364,7 +4431,7 @@ if(enhToggle)enhToggle.onclick=()=>{S.settings.enhOn=!S.settings.enhOn;syncEnhUI
 ['vrmToggle','eblToggle'].forEach(id/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} id Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>$('#'+id).onclick=()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{let k=id==='vrmToggle'?'vrmOn':'eblOn';S.settings[k]=!S.settings[k];let el=$('#'+id);el.classList.toggle('is-on',S.settings[k]);el.classList.toggle('is-off',!S.settings[k]);el.setAttribute('aria-pressed',String(S.settings[k]));el.textContent=(id==='vrmToggle'?'VRM ':'EBL ')+(S.settings[k]?'ON':'OFF');saveSettings();render()});
 $('#indexLinesToggle').onclick=()=>{S.settings.indexLines=!S.settings.indexLines;$('#indexLinesToggle').classList.toggle('is-on',S.settings.indexLines);$('#indexLinesToggle').classList.toggle('is-off',!S.settings.indexLines);$('#indexLinesToggle').setAttribute('aria-pressed',String(S.settings.indexLines));$('#indexLinesToggle').textContent='Index '+(S.settings.indexLines?'ON':'OFF');saveSettings();render()};$('#indexLinesSpacing').value=Number(S.settings.indexLineSpacing||1).toFixed(1);$('#indexLineAngle').value=Number(S.settings.indexLineAngle||0).toFixed(1);$('#indexLinesSpacing').oninput=$('#indexLinesSpacing').onchange=()=>{S.settings.indexLineSpacing=Math.max(.1,+$('#indexLinesSpacing').value||1);saveSettings();render()};
 // Angle EBL : garder le texte saisi intact et interpréter virgule/point à validation.
-const indexAngleInput=$('#indexLineAngle');function commitIndexAngle(){const value=Number(String(indexAngleInput.value).replace(',','.'));if(!Number.isFinite(value)){indexAngleInput.value=Number(S.settings.indexLineAngle).toFixed(1);return}S.settings.indexLineAngle=((value%360)+360)%360;indexAngleInput.value=Number(S.settings.indexLineAngle).toFixed(1);saveSettings();render()}indexAngleInput.addEventListener('change',commitIndexAngle);indexAngleInput.addEventListener('blur',commitIndexAngle);indexAngleInput.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const current=Number(String(indexAngleInput.value).replace(',','.'));const base=Number.isFinite(current)?current:S.settings.indexLineAngle;S.settings.indexLineAngle=((base+(e.key==='ArrowUp'?.1:-.1)+360)%360);indexAngleInput.value=S.settings.indexLineAngle.toFixed(1);saveSettings();render()}else if(e.key==='Enter'){e.preventDefault();commitIndexAngle();indexAngleInput.blur()}});syncMeasureToggles();
+const indexAngleInput=$('#indexLineAngle');function commitIndexAngle(){const value=Number(indexAngleInput.value);if(!Number.isFinite(value)){indexAngleInput.value=Number(S.settings.indexLineAngle).toFixed(1);return}S.settings.indexLineAngle=Math.max(0,Math.min(359.9,value));indexAngleInput.value=Number(S.settings.indexLineAngle).toFixed(1);saveSettings();render()}indexAngleInput.addEventListener('change',commitIndexAngle);indexAngleInput.addEventListener('blur',commitIndexAngle);indexAngleInput.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const current=Number(indexAngleInput.value);const base=Number.isFinite(current)?current:S.settings.indexLineAngle;S.settings.indexLineAngle=Math.max(0,Math.min(359.9,base+(e.key==='ArrowUp'?.1:-.1)));indexAngleInput.value=S.settings.indexLineAngle.toFixed(1);saveSettings();render()}else if(e.key==='Enter'){e.preventDefault();commitIndexAngle();indexAngleInput.blur()}});syncMeasureToggles();
 ['rings','headingLine','headingTicks','guardEnable','alarmEnable'].forEach(id/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} id Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>$('#'+id).onclick=()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{let k=id==='guardEnable'?'guard':id==='alarmEnable'?'alarm':id;S.settings[k]=!S.settings[k];$('#'+id).classList.toggle('active',S.settings[k]);let label=id==='guardEnable'?'Zone de garde '+(S.settings[k]?'ON':'OFF'):id==='alarmEnable'?'Alarmes '+(S.settings[k]?'ON':'OFF'):id==='rings'?'Anneaux '+(S.settings[k]?'ON':'OFF'):id==='headingLine'?'Ligne de foi '+(S.settings[k]?'ON':'OFF'):'ON / OFF';$('#'+id).textContent=window.radarTranslate?window.radarTranslate(label):label;saveSettings();render()});
 $$('[data-trailmode]').forEach(b/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} b Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>b.onclick=()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{const mode=b.dataset.trailmode;if(S.settings.trailMode!==mode){S.settings.trailMode=mode;/* Never bridge samples from the previous display frame. */S.targets.forEach(a/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} a Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>a._trail=[]);S.trailSample=S.time;saveSettings();}$$('[data-trailmode]').forEach(z/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} z Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>z.classList.toggle('active',z.dataset.trailmode===mode));render()});
 $('#clearTrails').onclick=()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{S.targets.forEach(a/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} a Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>a._trail=[]);S.history=[];toast('Traces effacées')};
@@ -5509,9 +5576,13 @@ function(){'use strict';
     "VRM (NM)":"VRM (NM)",
     "VRM OFF":"VRM OFF",
     "Index OFF":"Index line OFF",
+    "Index ON":"Index line ON",
+    "Parallèles index ON":"Parallel index ON",
+    "Parallèles index OFF":"Parallel index OFF",
+    "Parallèle index":"Parallel index",
     "Parallèle index désactivé":"Parallel indexing off",
-    "Parallèle index · angle EBL (°)":"Parallel index · EBL angle (°)",
-    "Parallèle index · espacement depuis OWN (NM)":"Parallel index · spacing from own ship (NM)",
+    "Espacement depuis OWN (NM)":"Spacing from own ship (NM)",
+    "Angle du parallèle index (°)":"Parallel index angle (°)",
     "MESURE (EBL / VRM / PARALLÈLE INDEX)":"MEASUREMENTS (EBL / VRM / PARALLEL INDEX)",
     "Définir le départ de la simulation":"Set simulation start point",
     "Glisser l'own ship":"Drag own ship",

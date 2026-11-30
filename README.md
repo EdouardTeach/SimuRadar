@@ -6,7 +6,7 @@
 > **Repository:**
 > 📦 [https://github.com/edouardteach/SimuRadar](https://github.com/edouardteach/SimuRadar)
 
-SimuRadar is an open-source maritime radar simulator, designed as a pedagogical tool for learning navigation radar, ARPA (Automatic Radar Plotting Aid) and international rules of the road (RIPAM / COLREGs). The project consists of **two complementary web applications**:
+SimuRadar is a source-available maritime radar simulator, designed as a pedagogical tool for learning navigation radar, ARPA (Automatic Radar Plotting Aid) and international rules of the road (RIPAM / COLREGs). The project consists of **two complementary web applications**:
 
 | Application | File | Role |
 |---|---|---|
@@ -146,6 +146,7 @@ Each scenario can be **replayed in simulation mode** to:
 #### Measurement Tools
 - **EBL** (Electronic Bearing Line) — electronic bearing.
 - **VRM** (Variable Range Marker) — variable range circle.
+- **Parallel Index (PI)** — configurable spacing from own ship (NM) and line angle (°).
 - **Cursor measurement** — bearing + range live (NM / °).
 
 #### Trails & Vectors
@@ -211,13 +212,22 @@ Each scenario can be **replayed in simulation mode** to:
 - Adjustments: tilt, orientation, width, length, distance.
 - Tools: mouse / touch drawing, resize handles, deletion (Del).
 
-#### Real Coastline (basemap)
+#### Real Coastline (basemap) & Buoyage
 - Presets: **Marseille, Pas-de-Calais · Strait of Dover, Solent,
   Ouessant, Rade de Brest, Gibraltar**.
 - Basemaps: **Esri Ocean, Esri World Imagery,
   Esri World Street Map, OpenTopoMap**.
+- **Simple mode** (offline, instant via embedded `coast_data.js`) and
+  **Precise mode** (online OpenFreeMap vector tiles with Overpass OSM
+  fallback and local IndexedDB zone cache).
+- **Buoys & Beacons import**: SHOM WFS (Metropolitan France) and
+  OpenSeaMap (`seamark:*`) via Overpass.
 - Import of **GPX / GeoJSON / OSM** files.
-- Configurable radius.
+- Configurable radius (3 → 48 NM).
+
+#### Passage Planning & Custom Ships
+- **Passage Planning** waypoints with configurable XTD corridor (NM).
+- **Custom Ship Types** editor (speed range, turn rate, dimensions, echo size).
 
 #### Rain Zones
 - Light / medium / heavy shapes.
@@ -258,7 +268,25 @@ Each scenario can be **replayed in simulation mode** to:
    - **Simulator** → [`index.html`](./index.html) to play an exercise.
    - **Generator** → [`generator.html`](./generator.html) to create one.
 
-### Locally (on your computer)
+### Desktop App (Windows / Linux / macOS)
+
+Pre-built desktop packages (Electron) are published under
+[**GitHub Releases**](https://github.com/edouardteach/SimuRadar/releases)
+(Windows NSIS & portable `.exe`, Linux `.AppImage` & `.deb`, macOS `.dmg` & `.zip`).
+
+To run or build the desktop wrapper locally:
+
+```bash
+npm install
+npm start          # Synchronizes app/ and launches Electron
+npm run dist:linux # Builds AppImage + deb
+npm run dist:win   # Builds NSIS + portable
+npm run dist:mac   # Builds dmg + zip
+```
+
+> See [`README_RELEASES.md`](./README_RELEASES.md) for release workflow and code-signing notes.
+
+### Locally (in a browser)
 
 ```bash
 # Clone the repository
@@ -328,30 +356,28 @@ An alarm triggers when **CPA < threshold** AND **TCPA < threshold**.
 
 ## 📜 License
 
-SimuRadar is distributed under an **open-source free license** (FOSS — Free
-and Open-Source Software).
+SimuRadar is distributed under the **PolyForm Noncommercial License 1.0.0**
+(source-available, non-commercial use only — not an OSI-approved Open Source
+license).
 
-> *The full text of the license is in the [`LICENSE`](./LICENSE)
-> file in the repository. Please consult it to know your exact rights and
-> obligations (use, modification, redistribution, attribution, etc.).*
+> *The full licensing notice is in the [`LICENSE`](./LICENSE)
+> file in the repository. Please consult it (and the authoritative text at
+> <https://polyformproject.org/licenses/noncommercial/1.0.0/>) to know your
+> exact rights and obligations.*
 
-In summary, the FOSS philosophy of the project implies:
+In summary, this license implies:
 
-- ✅ **Freedom of use** — for any purpose (including commercial).
-- ✅ **Freedom to study and modify** — access to the complete source code.
-- ✅ **Freedom to redistribute** — share with others.
-- ✅ **Freedom to improve** — publish your own modified versions.
-
-> ⚠️ *This freedom comes with responsibilities: respect the exact
-> terms of the license, attribute the authors, transmit the same
-> freedoms to your own contributors.*
+- ✅ **Non-commercial use** — free to use for personal, academic, and pedagogical purposes.
+- ✅ **Access to source & modification** — you may study, modify, and redistribute the code.
+- ❌ **No commercial use** — commercial exploitation is not permitted under this license.
+- ⚠️ **Attribution required** — keep the licensing notice and credit contributors.
 
 ---
 
 ## 📚 Additional Resources
 
-- [`Guide_SimuRadar.md`](./Guide_SimuRadar.md) — detailed reference guide.
-- [`LICENSE`](./LICENSE) — full text of the FOSS license.
+- [`README_RELEASES.md`](./README_RELEASES.md) — desktop build & release guide (Electron).
+- [`LICENSE`](./LICENSE) — licensing notice (PolyForm Noncommercial 1.0.0).
 - 🌍 [GitHub Pages Site](https://edouardteach.github.io/SimuRadar/)
 - 📖 **RIPAM / COLREGs** — International Regulations for Preventing
   Collisions at Sea (IMO).

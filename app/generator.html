@@ -196,8 +196,57 @@ button,select{height:var(--control-height);min-height:var(--control-height);padd
 #passageTools.hidden{display:none}
 .phone-passage-actions{display:grid;gap:6px;margin:8px 0;padding:8px;background:#111f28;border:1px solid #344650;border-radius:8px}
 .phone-passage-actions button{width:100%;white-space:normal}
-.custom-types-list{display:grid;gap:6px;max-height:220px;overflow:auto}.custom-type-row{display:flex;align-items:center;gap:6px;padding:6px;border:1px solid var(--line);border-radius:5px}.custom-type-row span{flex:1}.custom-type-row i{width:14px;height:14px;border-radius:50%;border:1px solid #fff6}.custom-type-row button{font-size:10px}.custom-types-dialog h4{margin:12px 0 5px;color:var(--accent)}.real-zone-record{font-size:11px;line-height:1.35;color:var(--muted,#a9b7bf);max-width:420px}.real-zone-record strong{color:var(--text,#eef4f5)}
-</style><script src="coast_data.js"></script><style id="real-head-harmonized">/* Real coast header: harmonized blue (uses existing --line and --ink), no yellow accent. */
+.custom-types-list{display:grid;gap:6px;max-height:220px;overflow:auto}.custom-type-row{display:flex;align-items:center;gap:6px;padding:6px;border:1px solid var(--line);border-radius:5px}.custom-type-row span{flex:1}.custom-type-row i{width:14px;height:14px;border-radius:50%;border:1px solid #fff6}.custom-type-row button{font-size:10px}.custom-types-dialog h4{margin:12px 0 5px;color:var(--accent)}.real-zone-record{font-size:11px;line-height:1.35;color:var(--muted,#a9b7bf);max-width:420px} .real-import-options{grid-column:1/-1;flex:1 0 100%;width:100%;display:grid;grid-template-columns:1fr;gap:4px;margin:0;padding:5px 8px;border:1px solid var(--line);border-radius:5px;color:var(--ink);font-size:11px}.real-import-options legend{color:var(--muted);padding:0 4px}.real-import-options label{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.real-import-options input{width:auto;min-height:0;margin:0;accent-color:var(--accent)}.real-import-options small{color:var(--muted);font-size:10px}.real-progress{display:grid;gap:4px;width:100%;font-size:10px}.real-progress>div{display:grid;grid-template-columns:82px minmax(90px,1fr) minmax(120px,auto);gap:6px;align-items:center}.real-progress progress{width:100%;height:10px;accent-color:var(--accent)}.real-progress small{color:var(--muted)}.real-foot-actions{display:flex;gap:6px;justify-self:end}.real-foot-actions button{white-space:nowrap}.real-zone-record strong{color:var(--text,#eef4f5)}
+</style>
+<style id="real-modal-layout-v10">
+/* Réorganisation du modal côte réelle : uniquement les tokens et contrôles existants. */
+#realModal .real-card{width:min(840px,100%);height:min(760px,calc(100vh - 24px));max-height:calc(100vh - 24px)}
+#realModal .real-head{flex:0 0 auto;min-height:48px}
+#realModal .real-head .real-actions{margin-left:auto}
+#realModal .real-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.9fr);gap:12px;flex:1 1 auto;min-height:0;padding:12px;overflow:hidden}
+#realModal .real-map-panel{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px}
+#realModal .real-map-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.55fr);gap:8px;align-items:end}
+#realModal .real-map-controls label,#realModal .real-basemap-control{display:flex;flex-direction:column;gap:4px;color:var(--muted);min-width:0}
+#realModal .real-map-controls select,#realModal .real-basemap-control select{width:100%;min-width:0}
+#realModal .real-map{flex:1 1 auto;min-height:220px;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+#realModal .real-options-panel{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;overflow:auto;padding:1px 2px 2px}
+#realModal .real-import-options{display:flex;flex-direction:column;gap:8px;margin:0;padding:8px}
+#realModal .real-mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#realModal .real-import-options .real-mode-card{display:flex;align-items:flex-start;gap:7px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:4px;color:var(--ink);cursor:pointer;line-height:1.35}
+#realModal .real-mode-card input{flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}
+#realModal .real-mode-card span,#realModal .real-beacon-option span{display:flex;flex-direction:column;gap:3px;min-width:0}
+#realModal .real-mode-card small,#realModal .real-beacon-option small{color:var(--muted);font-size:10px;line-height:1.35}
+#realModal .real-import-options .real-mode-card:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#realModal .real-import-options .real-beacon-option{display:flex;align-items:flex-start;gap:7px;padding-top:7px;border-top:1px solid var(--line);color:var(--ink);cursor:pointer}
+#realModal .real-beacon-option input{flex:0 0 auto;margin:2px 0 0;accent-color:var(--accent)}
+#realModal .real-tool-actions{display:flex;flex-wrap:wrap;gap:6px}
+#realModal .real-progress{gap:7px}
+#realModal .real-progress>div{grid-template-columns:62px minmax(60px,1fr) minmax(95px,auto);gap:5px}
+#realModal .real-progress small{white-space:nowrap;font-size:9px}
+#realModal .real-zone-record{color:var(--muted);font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+#realModal .real-foot{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center}
+#realModal .real-foot small{min-width:0}
+@media(max-width:700px){
+ #realModal{padding:8px}
+ #realModal .real-card{width:min(100%,560px);height:calc(100vh - 16px);max-height:calc(100vh - 16px)}
+ #realModal .real-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(250px,45vh) minmax(0,1fr);overflow:auto}
+ #realModal .real-map-panel{min-height:250px}
+ #realModal .real-map{min-height:200px}
+ #realModal .real-options-panel{overflow:visible}
+ #realModal .real-foot{grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}
+ #realModal .real-foot small{grid-column:1/-1}
+ #realModal .real-foot .real-status{grid-column:1}
+ #realModal .real-foot-actions{grid-column:2}
+}
+/* En mode mobile applicatif, le conteneur reste plein écran et défile en une colonne. */
+body.phone #realModal:not(.hidden)>.real-card{width:100%!important;height:100%!important;max-height:none!important}
+body.phone #realModal:not(.hidden)>.real-card>.real-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(120px,27dvh) minmax(0,1fr)!important;flex:1 1 0!important;min-height:0!important;overflow:hidden!important;padding:6px!important;gap:5px!important}
+body.phone #realModal:not(.hidden) .real-map-panel{flex:0 0 42dvh!important;min-height:220px!important}
+body.phone #realModal:not(.hidden) .real-map{flex:1 1 auto!important;min-height:150px!important}
+body.phone #realModal:not(.hidden) .real-options-panel{flex:0 0 auto!important;overflow:visible!important}
+body.phone #realModal:not(.hidden) .real-head .real-actions{display:flex!important;grid-column:auto!important;margin:0!important}
+</style>
+<script src="coast_data.js"></script><style id="real-head-harmonized">/* Real coast header: harmonized blue (uses existing --line and --ink), no yellow accent. */
 .real-head.fw-head{background:linear-gradient(180deg,color-mix(in srgb,var(--line) 88%,transparent),color-mix(in srgb,var(--line) 98%,transparent));color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
 .real-head.fw-head h3,.real-head.fw-head .fw-title{color:var(--ink)}
 .real-head.fw-head:hover{filter:brightness(1.18);background:linear-gradient(180deg,color-mix(in srgb,var(--line) 96%,transparent),color-mix(in srgb,var(--line) 100%,transparent))}
@@ -603,7 +652,50 @@ Organisation des commandes du générateur :
 <details class="toolbar-group"><summary>Édition</summary><div class="toolbar-menu"><button id="editMenuOpen" title="Ouvrir les outils d’édition">Outils d’édition</button><button id="customTypesOpen" type="button">Type de navire · <span id="customTypesOpenLabel"></span></button></div></details><button id="undo" class="toolbar-icon" title="Annuler la dernière modification" aria-label="Annuler la dernière modification"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h9a7 7 0 0 1 7 7"/></svg></button>
 <input id="coastFile" type="file" accept=".geojson,.json,.gpx,.osm,.xml,application/geo+json,application/json,application/gpx+xml,text/xml,application/xml" class="hidden"></div><div class="toolbar-actions"><a class="app-nav-link" href="index.html" title="Ouvrir le simulateur radar">Simulateur</a><a class="app-nav-link github-link" href="https://github.com/EdouardTeach/SimuRadar" target="_blank" rel="noopener noreferrer" title="Ouvrir le dépôt GitHub" aria-label="Ouvrir le dépôt GitHub"><svg class="github-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.08 1.84 1.23 1.84 1.23 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.62-2.81 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span></a><button id="resetExerciseButton" class="toolbar-icon" title="Réinitialiser l’exercice" aria-label="Réinitialiser l’exercice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 7v5h-5M19 12a8 8 0 1 1-2.3-5.7L20 9"/></svg></button><button id="tableToggle" class="toolbar-icon" title="Afficher/masquer le tableau CPA" aria-label="Afficher/masquer le tableau CPA"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></button><input id="file" type="file" accept="application/json" class="hidden"></div></div></nav><div class="corner"><div id="coastStatus" class="hidden"> TRACÉ CÔTE ACTIF · clics: points · Entrée/double-clic: terminer · Échap: annuler</div></div><div id="menu" class="context hidden"></div><!-- Les éditeurs et fenêtres flottantes conservent le radar en arrière-plan comme référence de placement. -->
 <section id="passageXtdPanel" class="popup hidden" aria-label="Paramètre XTD du passage"><header class="popup-head"><span>Paramètre XTD du passage</span><button id="passageXtdClose" class="dialog-close" type="button" aria-label="Fermer">×</button></header><label for="passageXtdNumber">XTD (NM)</label><input id="passageXtdNumber" type="number" min="0" max="5" step="0.1" value="0.5"><input id="passageXtdRange" type="range" min="0" max="5" step="0.1" value="0.5" aria-label="XTD en milles nautiques"></section><section id="shapePanel" class="shapePanel fw hidden" aria-label="Éditeur des formes de côte"><h3 class="fw-head"><span class="fw-title">Éditeur de côte · formes</span></h3><div><button data-shape="circle" class="active">● Cercle / île</button><button data-shape="rect">▣ Rectangle</button><button data-shape="ellipse">◉ Ellipse</button><button data-shape="polygon"> Polygone libre</button></div><div id="shapeHelp" class="shapeHelp">Glissez sur le radar pour dessiner</div><div class="shapeHelp">Sélectionnez ensuite une forme et glissez une poignée pour l’ajuster, ou le corps pour la déplacer. Suppr efface.</div><div id="rectEdit" class="shapeHelp hidden"><label>Type de forme<select id="shapeType"><option value="circle">Cercle</option><option value="ellipse">Ellipse</option><option value="rect">Rectangle</option><option value="polygon">Polygone</option></select></label><button id="shapeTypeOk" class="primary">Appliquer le type</button><label>Inclinaison (°)<input id="shapeAngle" type="number" step="1" value="0"></label><button id="shapeAngleOk" class="primary">Appliquer</button></div></section><section id="dstEdit" class="popup fw hidden" role="dialog" aria-modal="true" aria-labelledby="dstEditTitle"><header class="fw-head"><h3 id="dstEditTitle" class="fw-title">Édition du DST</h3></header><div class="grid"><label>Nom<input id="dstName" type="text" maxlength="60" placeholder="DST"></label><label>Type<select id="dstType"><option value="tss">DST</option><option value="deepwater">Voie en eau profonde</option><option value="precautionary">Zone de prudence</option></select></label><label>Largeur totale (NM)<input id="dstWidth" type="number" step="0.1" min="0.2" value="1.0"></label><button id="dstReverse" class="primary">↔ Inverser les sens</button></div></section><section id="rainEdit" class="popup fw hidden" role="dialog" aria-modal="true" aria-labelledby="rainEditTitle" tabindex="-1"><header class="popup-head fw-head"><h3 id="rainEditTitle" class="fw-title"><span data-fr="Zone de pluie" data-en="Rain zone">Zone de pluie</span></h3><button type="button" id="rainEditClose" class="dialog-close fw-close" aria-label="Fermer / Close">×</button></header><div class="fw-body rain-edit-body"><label class="rain-intensity-row" for="rainShapeType"><span class="rain-intensity-label">Forme</span><select id="rainShapeType"><option value="circle">Cercle</option><option value="ellipse">Ellipse</option><option value="rect">Rectangle</option><option value="free">Libre</option></select></label><label class="rain-intensity-row" for="rainIntensity"><span class="rain-intensity-label" data-fr="Intensité (0–100)" data-en="Intensity (0–100)">Intensité (0–100)</span><input id="rainIntensity" type="range" min="0" max="100" step="1" value="50" aria-label="Intensité / Intensity"><b id="rainIntensityVal">50</b></label></div><div class="actions fw-actions"><button id="rainEditDelete" class="danger"><span data-fr="Supprimer la zone" data-en="Delete zone">Supprimer la zone</span></button><span><button id="rainEditCancel"><span data-fr="Annuler" data-en="Cancel">Annuler</span></button><button id="rainEditOk" class="primary"><span data-fr="OK" data-en="OK">OK</span></button></span></div></section><section id="generatorDialog" class="generator-dialog fw hidden" role="dialog" aria-modal="true" aria-labelledby="generatorTitle"><header class="fw-head"><h3 id="generatorTitle" class="fw-title"><span data-fr="Générer un exercice aléatoire" data-en="Generate a random exercise">Générer un exercice aléatoire</span></h3></header><div class="gen-grid"><label>Type de scénario<select id="genScenarioType"><option value="anticollision">Anti-collision (radial)</option><option value="crossing">Croisement</option><option value="overtake">Dépassement</option><option value="random">Mix aléatoire</option></select></label><label>Nombre de navires<input id="genCount" type="number" min="1" max="12" step="1" value="5"></label><label data-band-option>Bande radar par défaut / Default radar band<select id="genBand"><option value="X">X-BAND</option><option value="S">S-BAND</option></select></label><label>Distance des contacts<select id="genDistance"><option value="near">Proche · 0,7–1,3 NM</option><option value="standard" selected>Standard · 1,1–2,2 NM</option><option value="far">Lointaine · 2–3,5 NM</option><option value="random">Aléatoire</option></select></label></div><fieldset><legend>Composition de la flotte / types et conditions</legend><div class="checkrow"><label><input type="checkbox" name="genType" value="normal" checked>Cargo</label><label><input type="checkbox" name="genType" value="ferry" checked>Ferry</label><label><input type="checkbox" name="genType" value="tanker" checked>Pétrolier</label><label><input type="checkbox" name="genType" value="tug" checked>Remorqueur</label><label><input type="checkbox" name="genType" value="warship" checked>Navire de guerre</label><label><input type="checkbox" name="genType" value="patrol" checked>Vedette</label><label><input type="checkbox" name="genType" value="fish" checked>Pêche</label><label><input type="checkbox" name="genType" value="sailboat" checked>Voilier</label></div><div class="checkrow"><label><input type="checkbox" name="genCondition" value="none" checked>Aucune</label><label><input type="checkbox" name="genCondition" value="anchor">Navire au mouillage (immobile)</label><label><input type="checkbox" name="genCondition" value="nuc">NUC · route erratique</label><label><input type="checkbox" name="genCondition" value="restricted">Manœuvre restreinte · giration renforcée</label></div><div class="hint">Chaque navire combine un type et une condition. Les conditions sont appliquées aux navires générés.</div></fieldset><fieldset><legend>Éléments de la zone</legend><div class="checkrow"><label><input id="genCoast" type="checkbox">Ajouter une côte / île</label><label><input id="genWaypoints" type="checkbox">Créer des waypoints</label></div><div class="gen-grid" style="margin-top:8px"><label>Distance côte<select id="genCoastDistance"><option value="near">Proche</option><option value="standard" selected>Standard</option><option value="far">Lointaine</option></select></label><label>Type de côte<select id="genCoastType"><option value="random">Aléatoire</option><option value="circle">Forme arrondie</option><option value="rect">Rectangle</option><option value="ellipse">Ellipse</option></select></label><label>Nombre de waypoints<select id="genWaypointCount"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div></fieldset><div class="actions"><button id="genCancel">Annuler</button><button id="genOk" class="primary">Générer</button></div></section><section id="customTypesDialog" class="generator-dialog fw hidden" role="dialog" aria-modal="true" aria-labelledby="customTypesTitle"><header class="fw-head"><h3 id="customTypesTitle" class="fw-title">Types de navires personnalisés</h3><button type="button" id="customTypesClose" class="dialog-close" aria-label="Fermer">×</button></header><div class="gen-grid"><label>Créer à partir de…<select id="ctBase"><option value="cargo">Cargo</option><option value="fishing">Pêche</option><option value="bulk">Vraquier</option><option value="tanker">Pétrolier</option><option value="ferry">Ferry</option><option value="tug">Remorqueur</option><option value="warship">Navire de guerre</option><option value="patrol">Vedette</option><option value="sailing">Voilier</option><option value="nuc">NUC</option></select></label><label>Nom<input id="ctName" type="text" maxlength="60"></label><label>Vitesse min (nœuds)<input id="ctSpeedMin" type="number" min="0" max="80" step="0.1" value="8"></label><label>Vitesse max (nœuds)<input id="ctSpeedMax" type="number" min="0" max="80" step="0.1" value="12"></label><label>Taux de giration (°/s)<input id="ctTurnRate" type="number" min="0.1" max="30" step="0.1" value="3"></label><label>Longueur (m)<input id="ctLength" type="number" min="1" max="500" step="1" value="120"></label><label>Largeur (m)<input id="ctBeam" type="number" min="1" max="100" step="1" value="20"></label><label>Taille d’écho (NM)<input id="ctEcho" type="number" min="0.01" max="0.5" step="0.01" value="0.08"></label><label>Couleur<input id="ctColor" type="color" value="#49d6b3"></label></div><div class="actions"><button type="button" id="ctReset">Nouveau type</button><button type="button" id="ctSave" class="primary">Enregistrer le type</button></div><h4>Types enregistrés</h4><div id="customTypesList" class="custom-types-list"></div><div class="actions"><button type="button" id="customTypesDone" class="primary">Terminer</button></div></section><section id="routeEdit" class="popup fw hidden" aria-label="Édition du waypoint de route"><header class="fw-head"><h3 class="fw-title">Waypoint de route</h3></header><div class="grid"><label>Cap °<input id="rC" type="number" min="0" max="359"></label><label>Vitesse kn<input id="rS" type="number" min="0" step=".5"></label></div><div class="metrics" id="routePosition"></div><div class="actions"><button id="routeDelete" class="danger">Supprimer</button><span><button id="routeCancel">Annuler</button><button id="routeOk" class="primary">OK</button></span></div></section><section id="edit" class="popup fw hidden"><header class="fw-head"><h3 id="editTitle" class="fw-title">Contact</h3></header><div class="grid"><label>Nom<input id="eName" type="text"></label><label>Type de navire<select id="eType"><option value="cargo">Cargo</option><option value="ferry">Ferry</option><option value="tanker">Pétrolier</option><option value="tug">Remorqueur</option><option value="warship">Navire de guerre</option><option value="patrol">Vedette</option><option value="fishing">Pêche</option><option value="sailing">Voilier</option></select></label><label>Condition spéciale<select id="eCondition"><option value="none">Aucune</option><option value="anchor">Navire au mouillage (immobile)</option><option value="nuc">NUC · route erratique</option><option value="restricted">Manœuvre restreinte · giration renforcée</option></select></label><label>Position X (NM)<input id="eX" type="number" step="0.01"></label><label>Position Y (NM)<input id="eY" type="number" step="0.01"></label><label>Cap °<input id="eC" type="number" min="0" max="359"></label><label>Vitesse kn<input id="eS" type="number" min="0" step=".5"><small id="speedHint" class="rangeText"></small></label></div><label class="echo-check" style="margin-top:8px"><input type="checkbox" id="eGhostEcho"> <span data-fr="Écho fantôme" data-en="Ghost echo">Écho fantôme / Ghost echo</span></label>
-<div id="metrics" class="metrics"></div><button type="button" id="editRoute">Éditer la trajectoire et les manœuvres</button><div class="actions"><button id="editDelete" class="danger">Supprimer</button><span><button id="editCancel">Annuler</button><button id="editOk" class="primary">OK</button></span></div></section><section id="baliseEdit" class="popup fw hidden" role="dialog" aria-modal="true" aria-labelledby="baliseEditTitle"><header class="fw-head"><h3 id="baliseEditTitle" class="fw-title">Édition de la balise</h3><button type="button" id="baliseEditClose" class="dialog-close fw-close" aria-label="Fermer">×</button></header><div class="fw-body"><label>Type de balise<select id="baliseEditType"><option value="port">Latérale bâbord</option><option value="starboard">Latérale tribord</option><option value="north">Cardinale Nord</option><option value="south">Cardinale Sud</option><option value="east">Cardinale Est</option><option value="west">Cardinale Ouest</option><option value="isolated">Danger isolé</option><option value="wreck">Épave</option><option value="safe">Eaux saines</option><option value="special">Marque spéciale (croix jaune IALA)</option><option value="preferred_starboard">Chenal préféré à tribord</option><option value="preferred_port">Chenal préféré à bâbord</option></select></label><div id="baliseEditPosition" class="metrics"></div></div><div class="actions fw-actions"><button type="button" id="baliseEditDelete" class="danger">Supprimer</button><span><button type="button" id="baliseEditCancel">Annuler</button><button type="button" id="baliseEditOk" class="primary">OK</button></span></div></section><section id="startpointModal" class="startpoint-modal hidden" role="dialog" aria-modal="true" aria-labelledby="startpointTitle"><div class="startpoint-card fw"><header class="fw-head"><h3 id="startpointTitle" class="fw-title"><span> <span data-fr="Point de départ OWN" data-en="OWN start point">Point de départ OWN</span></span></h3><button type="button" id="startpointClose" class="dialog-close fw-close" aria-label="Fermer">×</button></header><div class="start-grid"><div class="startpoint-compass-wrap"><div id="startpointCompass" class="startpoint-compass" role="slider" aria-label="Cap initial OWN" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><span id="startpointNeedle" class="startpoint-needle"><i></i></span></div><b id="startpointHeadingVal" class="rangeText">000°</b></div><label>Cap initial °<input id="startpointHeading" type="number" min="0" max="359" step="1"></label><label>Vitesse initiale kn<input id="startpointSpeed" type="number" min="0" step="0.1"><small id="startpointSpeedHint" class="rangeText"></small></label><label>Type de navire<select id="startpointType"><option value="normal">Cargo</option><option value="ferry">Ferry</option><option value="tanker">Pétrolier</option><option value="tug">Remorqueur</option><option value="warship">Navire de guerre</option><option value="patrol">Vedette</option><option value="fish">Pêche</option><option value="sailboat">Voilier</option><option value="nuc">NUC</option></select></label><label>Condition spéciale<select id="startpointCondition"><option value="none">Aucune</option><option value="anchor">Navire au mouillage (immobile)</option><option value="nuc">NUC · route erratique</option><option value="restricted">Manœuvre restreinte · giration renforcée</option></select></label><label>État de la mer d’OWN (Douglas 0–9)<input id="ownSeaState" type="range" min="0" max="9" step="1" value="0"><small>Échelle Douglas : <b id="ownSeaStateVal">0</b></small></label></div><div class="actions"><button id="startpointCancel">Annuler</button><button id="startpointOk" class="primary">Appliquer</button></div></div></section><section id="realModal" class="real-modal hidden" role="dialog" aria-modal="true" aria-labelledby="realTitle"><div class="real-card fw"><header class="real-head fw-head"><h3 id="realTitle" class="fw-title"> Côte réelle</h3><label>Préréglage <select id="realPreset"><option value="pas">Pas-de-Calais · détroit du Pas</option><option value="ouessant" selected>Ouessant</option><option value="brest">Rade de Brest</option><option value="marseille">Marseille</option><option value="gibraltar">Gibraltar</option><option value="solent">Solent</option></select></label><label>Fond <select id="realBasemap"><option value="esriStreet">Esri World Street Map</option><option value="esriImagery">Esri World Imagery</option><option value="esriOcean">Esri Ocean</option><option value="openTopo">OpenTopoMap</option></select></label><label>Rayon <select id="realRadius" class="real-radius-select" aria-label="Rayon de sélection"><option value="3">3 NM</option><option value="6">6 NM</option><option value="12" selected>12 NM</option><option value="24">24 NM</option><option value="48">48 NM</option></select><input id="realRadiusNumber" type="hidden" value="12"></label><span class="real-actions"><button id="importCoastFile" class="real-import" title="Importer une côte GeoJSON, GPX ou OSM"> Importer un fichier de côte</button><button id="realLocate" class="real-locate"> Recentrer</button><button id="realClose" class="real-close" aria-label="Fermer">×</button></span></header><div id="realMap" class="real-map"></div><footer class="real-foot"><small id="realReadout">Cliquez sur la carte pour placer le centre du cercle · OWN au centre par défaut.</small><span id="realStatus" class="real-status"></span><div id="realZoneRecord" class="real-zone-record" aria-live="polite"></div><button id="realValidate" class="primary">Importer</button></footer></div></section><section id="routeGeneratorDialog" class="popup route-generator fw hidden" role="dialog" aria-modal="true" aria-label="Générateur de trajectoire"><header class="fw-head"><h3 id="routeGeneratorTitle" class="fw-title"><span data-fr="Générer une trajectoire type" data-en="Generate a typical track">Générer une trajectoire type</span></h3></header><div class="grid"><label>Type<select id="routeGenKind"><option value="fishing">Traits de pêche</option><option value="erratic">Route erratique NUC</option><option value="loiter">Patrouille circulaire / loiter</option><option value="sailS">Route en S / zigzag voilier</option><option value="ferry">Navette de ferry</option><option value="coastParallel">Parallèle à la côte</option><option value="cpaTurn">Virage brusque au CPA</option></select></label><label><span id="routeGenP1Label">Paramètre 1</span><input id="routeGenP1" title="Pêche : longueur de chaque trait (NM) ; erratique : amplitude maximale des embardées (degrés)" aria-label="Paramètre 1 : longueur ou amplitude" type="number" step="0.1" value="2"></label><label><span id="routeGenP2Label">Paramètre 2</span><input id="routeGenP2" title="Pêche / erratique : nombre de traits ou de points de route" aria-label="Paramètre 2 : nombre de traits ou de points" type="number" step="1" value="4"></label><label>Orientation °<input id="routeGenHeading" type="number" min="0" max="359" step="1" value="90"></label><label>Waypoints (1–10)<input id="routeGenCount" type="number" min="1" max="10" step="1" value="4"></label><label>Portée / segment (NM)<input id="routeGenSegment" type="number" min="0.1" max="20" step="0.1" value="2"></label></div><div id="routeGenHelp" class="shapeHelp">Longueur des traits (NM), nombre de traits et orientation.</div><div class="actions"><button id="routeManual" type="button">Tracer manuellement</button></div><div class="actions"><button id="routeGenClear" class="danger">Effacer</button><button id="routeGenCancel">Annuler</button><button id="routeGenOk" class="primary">Générer</button></div></section><section id="defaultBankPanel" class="panel fw hidden" aria-label="Banque de cas par défaut" style="left:14px;right:auto;bottom:14px;width:min(330px,calc(100vw - 28px));max-height:45vh;overflow:auto"><h3 class="fw-head"><span class="fw-title"><span data-fr=" BEA mer / MAIB · Banque par défaut" data-en=" BEA mer / MAIB · Default bank"> BEA mer / MAIB · Default bank</span></span></h3><div class="small" style="color:var(--muted);margin-bottom:6px"><b>FR</b> <span data-fr="Cas réels <b>reconstitués</b> — OWN = navire heurté, échelle 6 NM." data-en="Real cases <b>reconstructed</b> — OWN = struck vessel, range 6 NM.">Cas réels <b>reconstitués</b> — OWN = navire heurté, échelle 6 NM.</span><br><b>EN</b> <span data-fr="Cas réels <b>reconstitués</b> — OWN = navire heurté, échelle 6 NM." data-en="Real cases <b>reconstructed</b> — OWN = struck vessel, range 6 NM.">Real cases <b>reconstructed</b> — OWN = struck vessel, range 6 NM.</span>. <span data-fr="Citation console : " data-en="Console citation: ">Citation console : </span><code>DEFAULT_BANK[i].citation</code>.</div><div id="defaultBankList"></div><div class="small" style="margin-top:6px;color:var(--muted)"><span data-fr="Aussi accessibles via " data-en="Also accessible via ">Aussi accessibles via </span><code>chargerBanque(i)</code> <span data-fr="dans la console." data-en="in the console.">dans la console.</span></div></section><section id="table" class="panel fw hidden" aria-label="Tableau CPA et TCPA"><h3 class="fw-head"><span class="fw-title">CPA / TCPA — TABLEAU DE SITUATION</span></h3><table><thead><tr><th>Contact</th><th>Distance</th><th>Relèvement</th><th>CPA</th><th>TCPA</th></tr></thead><tbody id="tableBody"></tbody></table></section><div id="toast" class="toast hidden" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastClose" class="toast-close" aria-label="Fermer">×</button></div>
+<div id="metrics" class="metrics"></div><button type="button" id="editRoute">Éditer la trajectoire et les manœuvres</button><div class="actions"><button id="editDelete" class="danger">Supprimer</button><span><button id="editCancel">Annuler</button><button id="editOk" class="primary">OK</button></span></div></section><section id="baliseEdit" class="popup fw hidden" role="dialog" aria-modal="true" aria-labelledby="baliseEditTitle"><header class="fw-head"><h3 id="baliseEditTitle" class="fw-title">Édition de la balise</h3><button type="button" id="baliseEditClose" class="dialog-close fw-close" aria-label="Fermer">×</button></header><div class="fw-body"><label>Type de balise<select id="baliseEditType"><option value="port">Latérale bâbord</option><option value="starboard">Latérale tribord</option><option value="north">Cardinale Nord</option><option value="south">Cardinale Sud</option><option value="east">Cardinale Est</option><option value="west">Cardinale Ouest</option><option value="isolated">Danger isolé</option><option value="wreck">Épave</option><option value="safe">Eaux saines</option><option value="special">Marque spéciale (croix jaune IALA)</option><option value="preferred_starboard">Chenal préféré à tribord</option><option value="preferred_port">Chenal préféré à bâbord</option></select></label><div id="baliseEditPosition" class="metrics"></div></div><div class="actions fw-actions"><button type="button" id="baliseEditDelete" class="danger">Supprimer</button><span><button type="button" id="baliseEditCancel">Annuler</button><button type="button" id="baliseEditOk" class="primary">OK</button></span></div></section><section id="startpointModal" class="startpoint-modal hidden" role="dialog" aria-modal="true" aria-labelledby="startpointTitle"><div class="startpoint-card fw"><header class="fw-head"><h3 id="startpointTitle" class="fw-title"><span> <span data-fr="Point de départ OWN" data-en="OWN start point">Point de départ OWN</span></span></h3><button type="button" id="startpointClose" class="dialog-close fw-close" aria-label="Fermer">×</button></header><div class="start-grid"><div class="startpoint-compass-wrap"><div id="startpointCompass" class="startpoint-compass" role="slider" aria-label="Cap initial OWN" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><span id="startpointNeedle" class="startpoint-needle"><i></i></span></div><b id="startpointHeadingVal" class="rangeText">000°</b></div><label>Cap initial °<input id="startpointHeading" type="number" min="0" max="359" step="1"></label><label>Vitesse initiale kn<input id="startpointSpeed" type="number" min="0" step="0.1"><small id="startpointSpeedHint" class="rangeText"></small></label><label>Type de navire<select id="startpointType"><option value="normal">Cargo</option><option value="ferry">Ferry</option><option value="tanker">Pétrolier</option><option value="tug">Remorqueur</option><option value="warship">Navire de guerre</option><option value="patrol">Vedette</option><option value="fish">Pêche</option><option value="sailboat">Voilier</option><option value="nuc">NUC</option></select></label><label>Condition spéciale<select id="startpointCondition"><option value="none">Aucune</option><option value="anchor">Navire au mouillage (immobile)</option><option value="nuc">NUC · route erratique</option><option value="restricted">Manœuvre restreinte · giration renforcée</option></select></label><label>État de la mer d’OWN (Douglas 0–9)<input id="ownSeaState" type="range" min="0" max="9" step="1" value="0"><small>Échelle Douglas : <b id="ownSeaStateVal">0</b></small></label></div><div class="actions"><button id="startpointCancel">Annuler</button><button id="startpointOk" class="primary">Appliquer</button></div></div></section><section id="realModal" class="real-modal hidden" role="dialog" aria-modal="true" aria-labelledby="realTitle">
+  <div class="real-card fw">
+    <header class="real-head fw-head">
+      <h3 id="realTitle" class="fw-title">Côte réelle</h3>
+      <span class="real-actions">
+        <button id="realClose" class="real-close" aria-label="Fermer">×</button>
+      </span>
+    </header>
+    <div class="real-layout">
+      <section class="real-map-panel" aria-label="Sélection de la zone">
+        <div class="real-map-controls">
+          <label>Préréglage <select id="realPreset"><option value="pas">Pas-de-Calais · détroit du Pas</option><option value="ouessant" selected>Ouessant</option><option value="brest">Rade de Brest</option><option value="marseille">Marseille</option><option value="gibraltar">Gibraltar</option><option value="solent">Solent</option></select></label>
+          <label>Rayon <select id="realRadius" class="real-radius-select" aria-label="Rayon de sélection"><option value="3">3 NM</option><option value="6">6 NM</option><option value="12" selected>12 NM</option><option value="24">24 NM</option><option value="48">48 NM</option></select><input id="realRadiusNumber" type="hidden" value="12"></label>
+        </div>
+        <div id="realMap" class="real-map"></div>
+      </section>
+      <aside class="real-options-panel" aria-label="Options d’import">
+        <label class="real-basemap-control">Fond <select id="realBasemap"><option value="esriStreet">Esri World Street Map</option><option value="esriImagery">Esri World Imagery</option><option value="esriOcean">Esri Ocean</option><option value="openTopo">OpenTopoMap</option></select></label>
+        <fieldset class="real-import-options">
+          <legend>Import de la côte</legend>
+          <div class="real-mode-cards">
+            <label class="real-mode-card"><input type="radio" name="realCoastMode" value="simple" checked><span><strong>Simplifiée</strong><small>Instantanée, hors ligne</small></span></label>
+            <label class="real-mode-card"><input type="radio" name="realCoastMode" value="precise"><span><strong>Précise</strong><small>En ligne (OpenFreeMap / SHOM), mise en cache</small></span></label>
+          </div>
+          <label class="real-beacon-option"><input id="realImportBeacons" type="checkbox" checked><span>Importer le balisage <small>Les zones très balisées allongent l’import</small></span></label>
+        </fieldset>
+        <div class="real-tool-actions">
+          <button id="importCoastFile" class="real-import" title="Importer une côte GeoJSON, GPX ou OSM">Importer un fichier de côte</button>
+          <button id="realLocate" class="real-locate">Recentrer</button>
+        </div>
+        <div id="realProgress" class="real-progress hidden" aria-live="polite">
+          <div><label>Côte précise</label><progress id="realCoastProgress" max="1" value="0"></progress><small id="realCoastProgressText">En attente</small></div>
+          <div><label>Balisage</label><progress id="realBeaconProgress" max="1" value="0"></progress><small id="realBeaconProgressText">En attente</small></div>
+        </div>
+        <div id="realZoneRecord" class="real-zone-record" aria-live="polite"></div>
+      </aside>
+    </div>
+    <footer class="real-foot">
+      <small id="realReadout">Cliquez sur la carte pour placer le centre du cercle · OWN au centre par défaut.</small>
+      <span id="realStatus" class="real-status"></span>
+      <span class="real-foot-actions"><button id="realCancelImport" type="button" class="danger hidden">Annuler</button><button id="realValidate" class="primary">Importer</button></span>
+    </footer>
+  </div>
+</section><section id="routeGeneratorDialog" class="popup route-generator fw hidden" role="dialog" aria-modal="true" aria-label="Générateur de trajectoire"><header class="fw-head"><h3 id="routeGeneratorTitle" class="fw-title"><span data-fr="Générer une trajectoire type" data-en="Generate a typical track">Générer une trajectoire type</span></h3></header><div class="grid"><label>Type<select id="routeGenKind"><option value="fishing">Traits de pêche</option><option value="erratic">Route erratique NUC</option><option value="loiter">Patrouille circulaire / loiter</option><option value="sailS">Route en S / zigzag voilier</option><option value="ferry">Navette de ferry</option><option value="coastParallel">Parallèle à la côte</option><option value="cpaTurn">Virage brusque au CPA</option></select></label><label><span id="routeGenP1Label">Paramètre 1</span><input id="routeGenP1" title="Pêche : longueur de chaque trait (NM) ; erratique : amplitude maximale des embardées (degrés)" aria-label="Paramètre 1 : longueur ou amplitude" type="number" step="0.1" value="2"></label><label><span id="routeGenP2Label">Paramètre 2</span><input id="routeGenP2" title="Pêche / erratique : nombre de traits ou de points de route" aria-label="Paramètre 2 : nombre de traits ou de points" type="number" step="1" value="4"></label><label>Orientation °<input id="routeGenHeading" type="number" min="0" max="359" step="1" value="90"></label><label>Waypoints (1–10)<input id="routeGenCount" type="number" min="1" max="10" step="1" value="4"></label><label>Portée / segment (NM)<input id="routeGenSegment" type="number" min="0.1" max="20" step="0.1" value="2"></label></div><div id="routeGenHelp" class="shapeHelp">Longueur des traits (NM), nombre de traits et orientation.</div><div class="actions"><button id="routeManual" type="button">Tracer manuellement</button></div><div class="actions"><button id="routeGenClear" class="danger">Effacer</button><button id="routeGenCancel">Annuler</button><button id="routeGenOk" class="primary">Générer</button></div></section><section id="defaultBankPanel" class="panel fw hidden" aria-label="Banque de cas par défaut" style="left:14px;right:auto;bottom:14px;width:min(330px,calc(100vw - 28px));max-height:45vh;overflow:auto"><h3 class="fw-head"><span class="fw-title"><span data-fr=" BEA mer / MAIB · Banque par défaut" data-en=" BEA mer / MAIB · Default bank"> BEA mer / MAIB · Default bank</span></span></h3><div class="small" style="color:var(--muted);margin-bottom:6px"><b>FR</b> <span data-fr="Cas réels <b>reconstitués</b> — OWN = navire heurté, échelle 6 NM." data-en="Real cases <b>reconstructed</b> — OWN = struck vessel, range 6 NM.">Cas réels <b>reconstitués</b> — OWN = navire heurté, échelle 6 NM.</span><br><b>EN</b> <span data-fr="Cas réels <b>reconstitués</b> — OWN = navire heurté, échelle 6 NM." data-en="Real cases <b>reconstructed</b> — OWN = struck vessel, range 6 NM.">Real cases <b>reconstructed</b> — OWN = struck vessel, range 6 NM.</span>. <span data-fr="Citation console : " data-en="Console citation: ">Citation console : </span><code>DEFAULT_BANK[i].citation</code>.</div><div id="defaultBankList"></div><div class="small" style="margin-top:6px;color:var(--muted)"><span data-fr="Aussi accessibles via " data-en="Also accessible via ">Aussi accessibles via </span><code>chargerBanque(i)</code> <span data-fr="dans la console." data-en="in the console.">dans la console.</span></div></section><section id="table" class="panel fw hidden" aria-label="Tableau CPA et TCPA"><h3 class="fw-head"><span class="fw-title">CPA / TCPA — TABLEAU DE SITUATION</span></h3><table><thead><tr><th>Contact</th><th>Distance</th><th>Relèvement</th><th>CPA</th><th>TCPA</th></tr></thead><tbody id="tableBody"></tbody></table></section><div id="toast" class="toast hidden" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastClose" class="toast-close" aria-label="Fermer">×</button></div>
 <section id="previewPanel" class="preview-panel fw hidden" role="dialog" aria-label="Aperçu animé" tabindex="-1"><header id="previewHandle" class="preview-handle fw-head"><span class="fw-title"> Aperçu animé · Animated preview</span><button id="previewClose" class="preview-close fw-close" aria-label="Fermer">×</button></header><div class="preview-body fw-body"><div id="previewClock" class="preview-clock">00:00</div><div class="preview-controls"><button id="previewBack30" title="Reculer de 30 s / Step back 30 s" aria-label="Reculer de 30 s / Step back 30 s">⏪ <span data-fr="−30 s" data-en="−30 s">−30 s</span></button><button id="previewPlay" class="primary"> <span data-fr="Lecture" data-en="Play">Lecture</span></button><button id="previewFwd30" title="Avancer de 30 s / Step forward 30 s" aria-label="Avancer de 30 s / Step forward 30 s">⏩ <span data-fr="+30 s" data-en="+30 s">+30 s</span></button></div><div class="preview-speed-row"><label for="previewSpeed"><span data-fr="Vitesse de simulation" data-en="Simulation speed">Vitesse de simulation</span></label><input id="previewSpeed" type="range" min="0.5" max="16" step="0.5" value="1" aria-label="Vitesse de simulation" data-fr-aria="Vitesse de simulation" data-en-aria="Simulation speed"><span id="previewSpeedVal">1×</span></div><div class="preview-meta" id="previewMeta"></div></div></section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -3253,9 +3345,79 @@ function realCloseRing(r,b){if(realEndpointKey(r[0])===realEndpointKey(r[r.lengt
  * @param {*} center Paramètre transmis par l’appelant.
  * Appelant : appel direct ou liaison visible dans le fichier.
  */
+/* Jonction orientée (sans inverser le sens des segments) pour préserver la convention terre-à-gauche (OSM / MVT). */
+function realJoinWaysDirected(ways){
+  const key=p=>`${(+p.lat).toFixed(7)},${(+p.lon).toFixed(7)}`;
+  const segs=ways.map(w=>w.geometry.map(p=>({lat:+p.lat,lon:+p.lon}))).filter(g=>g.length>1);
+  const outAdj=new Map(),inAdj=new Map();
+  segs.forEach((g,i)=>{const ka=key(g[0]),kb=key(g[g.length-1]);if(!outAdj.has(ka))outAdj.set(ka,[]);outAdj.get(ka).push(i);if(!inAdj.has(kb))inAdj.set(kb,[]);inAdj.get(kb).push(i)});
+  const used=new Uint8Array(segs.length),lines=[];
+  for(let i=0;i<segs.length;i++){if(used[i])continue;used[i]=1;const pts=segs[i].slice();
+    for(;;){const k=key(pts[pts.length-1]),j=(outAdj.get(k)||[]).find(idx=>!used[idx]);if(j===undefined)break;used[j]=1;pts.push(...segs[j].slice(1))}
+    for(;;){const k=key(pts[0]),j=(inAdj.get(k)||[]).find(idx=>!used[idx]);if(j===undefined)break;used[j]=1;pts.unshift(...segs[j].slice(0,-1))}
+    if(pts.length>1)lines.push(pts);
+  }
+  return lines;
+}
+/* Découpe une polyligne orientée contre la bbox en conservant des tronçons disjoints à chaque sortie/rentrée. */
+function realClipWayParts(points,b,center){
+  const [south,west,north,east]=b,parts=[];let cur=[];
+  const meters=(p,q)=>Math.hypot((p.lon-q.lon)*60*Math.cos(center.lat*Math.PI/180),p.lat-q.lat);
+  for(let i=1;i<points.length;i++){
+    const a=points[i-1],z=points[i],dx=z.lon-a.lon,dy=z.lat-a.lat;let lo=0,hi=1;
+    for(const [p,q] of [[-dx,a.lon-west],[dx,east-a.lon],[-dy,a.lat-south],[dy,north-a.lat]]){
+      if(Math.abs(p)<1e-15){if(q<0){lo=1;hi=0;break}}else{const t=q/p;if(p<0)lo=Math.max(lo,t);else hi=Math.min(hi,t)}
+    }
+    if(lo<=hi){
+      const A={lat:a.lat+lo*dy,lon:a.lon+lo*dx},B={lat:a.lat+hi*dy,lon:a.lon+hi*dx};
+      if(cur.length&&meters(cur[cur.length-1],A)>.01){if(cur.length>1)parts.push(cur);cur=[A]}
+      else if(!cur.length)cur.push(A);
+      if(meters(cur[cur.length-1],B)>1e-5||cur.length===1)cur.push(B);
+    }else if(cur.length>1){parts.push(cur);cur=[]}else cur=[];
+  }
+  if(cur.length>1)parts.push(cur);
+  return parts;
+}
 function realSignedArea(points){let area=0;for(let i=0;i<points.length-1;i++)area+=points[i][0]*points[i+1][1]-points[i+1][0]*points[i][1];return area/2}
 function realNormalizeOuterRing(points){return realSignedArea(points)<0?points.slice().reverse():points}
-function realRingsToShapes(ways,bbox,center){const clipped=ways.map(w/**  * Rôle : callback d’expression; voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} w Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>({...w,geometry:realClipWay(w.geometry,bbox)})).filter(w/**  * Rôle : callback d’expression; voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} w Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>w.geometry.length>1);return realJoinWays(clipped).map(r/**  * Rôle : callback d’expression; voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} r Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{const pts=realNormalizeOuterRing(realSimplify(realCloseRing(r,bbox).map(p/**  * Rôle : callback d’expression; voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} p Paramètre transmis par l’appelant.  * Appelant : callback d’expression; voir le contexte de définition pour l’opération précise.  */ =>realProject(p.lat,p.lon,center))));return pts.length>=4?{type:'polygon',points:pts,imported:true,source:'coast-file'}:null}).filter(Boolean)}
+/* Ferme les traits de côte orientés (terre à gauche) : îles internes fermées et traits coupant la bbox fermés en sens antihoraire le long du cadre. */
+function realCloseBboxPolylines(lines,bbox,center,source='OSM',simplifyTol=0){
+  const [south,west,north,east]=bbox,w=east-west,h=north-south,P=2*(w+h),eps=1e-5;
+  const meters=(a,b)=>Math.hypot((a.lon-b.lon)*60*Math.cos(center.lat*Math.PI/180),a.lat-b.lat);
+  const pos=p=>Math.abs(p.lat-south)<eps?p.lon-west:Math.abs(p.lon-east)<eps?w+p.lat-south:Math.abs(p.lat-north)<eps?w+h+east-p.lon:Math.abs(p.lon-west)<eps?2*w+h+north-p.lat:null;
+  const at=t=>{t=((t%P)+P)%P;if(t<=w)return{lon:west+t,lat:south};t-=w;if(t<=h)return{lon:east,lat:south+t};t-=h;if(t<=w)return{lon:east-t,lat:north};t-=w;return{lon:west,lat:north-t}};
+  const clipped=lines.flatMap(l=>realClipWayParts(l,bbox,center)),candidates=[];
+  for(const part of clipped){
+    const a=pos(part[0]),b=pos(part[part.length-1]);
+    let pts=part.map(p=>realProject(p.lat,p.lon,center));
+    if(a!==null&&b!==null){
+      if(simplifyTol>0)pts=realSimplify(pts,simplifyTol);
+      const delta=((a-b)%P+P)%P;
+      for(const corner of [w,w+h,2*w+h,P]){const d=((corner-b)%P+P)%P;if(d>eps&&d<delta-eps){const c=at(corner);pts.push(realProject(c.lat,c.lon,center))}}
+      pts.push(pts[0].slice());
+    }else if(meters(part[0],part[part.length-1])<=.25){
+      pts.push(pts[0].slice());
+      if(simplifyTol>0)pts=realSimplify(pts,simplifyTol);
+      if(pts.length>=3)pts[pts.length-1]=pts[0].slice();
+    }else continue;
+    const area=Math.abs(realSignedArea(pts));
+    if(pts.length>=4&&area>.004){
+      pts=realNormalizeOuterRing(pts);
+      pts[pts.length-1]=pts[0].slice();
+      candidates.push({type:'polygon',points:pts,imported:true,source,_area:area});
+    }
+  }
+  candidates.sort((x,y)=>y._area-x._area);
+  return candidates.map(({_area,...poly})=>poly);
+}
+function realRingsToShapes(ways,bbox,center,directed=false,source='coast-file',simplifyTol=.015){
+  if(directed){
+    const joined=realJoinWaysDirected(ways);
+    return realCloseBboxPolylines(joined,bbox,center,source,simplifyTol);
+  }
+  const clipped=ways.map(w=>({...w,geometry:realClipWay(w.geometry,bbox)})).filter(w=>w.geometry.length>1);
+  return realJoinWays(clipped).map(r=>{const pts=realNormalizeOuterRing(realSimplify(realCloseRing(r,bbox).map(p=>realProject(p.lat,p.lon,center)),simplifyTol));return pts.length>=4?{type:'polygon',points:pts,imported:true,source}:null}).filter(Boolean);
+}
 const REAL_BASEMAPS={
   esriStreet:{name:'Esri World Street Map',url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',options:{attribution:'Tiles © Esri'}},
   esriImagery:{name:'Esri World Imagery',url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',options:{attribution:'Tiles © Esri'}},
@@ -3514,11 +3676,132 @@ function mvtGeometry(words){let x=0,y=0,ring=[],rings=[];for(let i=0;i<words.len
 function decodeMVT(input){const bytes=input instanceof Uint8Array?input:new Uint8Array(input),layers=[];for(const [f,w,b] of mvtFields(bytes)){if(f!==3||w!==2)continue;const lf=mvtFields(b),name=new TextDecoder().decode(lf.find(x=>x[0]===1)?.[2]||new Uint8Array()),keys=lf.filter(x=>x[0]===3).map(x=>new TextDecoder().decode(x[2])),vals=lf.filter(x=>x[0]===4).map(x=>mvtValue(x[2])),extent=lf.find(x=>x[0]===5)?.[2]||4096,features=[];for(const [, ,fb] of lf.filter(x=>x[0]===2)){const ff=mvtFields(fb),tags=ff.filter(x=>x[0]===2).flatMap(x=>mvtPacked(x[2])),props={};for(let i=0;i<tags.length;i+=2)props[keys[tags[i]]]=vals[tags[i+1]];const type=ff.find(x=>x[0]===3)?.[2]||0,geom=ff.filter(x=>x[0]===4).flatMap(x=>mvtPacked(x[2]));features.push({type,props,rings:mvtGeometry(geom)})}layers.push({name,extent,features})}return layers}
 function realTileXY(lon,lat,z){const n=2**z,clat=Math.max(-85.05112878,Math.min(85.05112878,lat)),x=(lon+180)/360*n,y=(1-Math.asinh(Math.tan(clat*Math.PI/180))/Math.PI)/2*n;return {x,y,n}}
 function realTileLonLat(x,y,z){const n=2**z;return [x/n*360-180,Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI]}
-function realTileJobs(bbox,radius){const z=radius<=6?14:radius<=24?13:12,[south,west,north,east]=bbox,a=realTileXY(west,north,z),b=realTileXY(east,south,z),seen=new Set(),out=[];for(let y=Math.floor(a.y);y<=Math.floor(b.y);y++)for(let x=Math.floor(a.x);x<=Math.floor(b.x);x++){const xx=(x%a.n+a.n)%a.n,k=`${z}/${xx}/${y}`;if(y>=0&&y<a.n&&!seen.has(k)){seen.add(k);out.push({z,x:xx,y})}}return {z,jobs:out}}
-function realMvtOceanWays(tileDatas,bbox){const segs=[],eps=1e-6;for(const t of tileDatas){const layer=t.layers.find(l=>l.name==='water');if(!layer)continue;for(const f of layer.features){if(f.type!==3||String(f.props.class||'').toLowerCase()!=='ocean')continue;for(const ring of f.rings){for(let i=1;i<ring.length;i++){const [x1,y1]=ring[i-1],[x2,y2]=ring[i];const pad=Math.max(64,layer.extent*.016),border=v=>Math.abs(v)<eps||Math.abs(v-layer.extent)<eps||Math.abs(v+pad)<2||Math.abs(v-layer.extent-pad)<2;const edge=(Math.abs(x1-x2)<eps&&border(x1))||(Math.abs(y1-y2)<eps&&border(y1));if(edge)continue;const ll1=realTileLonLat(t.x+x1/layer.extent,t.y+y1/layer.extent,t.z),ll2=realTileLonLat(t.x+x2/layer.extent,t.y+y2/layer.extent,t.z);if(ll1[0]<bbox[1]-.1||ll1[0]>bbox[3]+.1||ll1[1]<bbox[0]-.1||ll1[1]>bbox[2]+.1){/* allow connected tile buffers, clipped downstream */}segs.push({a:{lon:ll1[0],lat:ll1[1]},b:{lon:ll2[0],lat:ll2[1]}})}}}}
-  const key=p=>`${p.lon.toFixed(7)},${p.lat.toFixed(7)}`,adj=new Map();segs.forEach((s,i)=>{for(const [p,other] of [[s.a,s.b],[s.b,s.a]]){const k=key(p);if(!adj.has(k))adj.set(k,[]);adj.get(k).push({i,other})}});const used=new Uint8Array(segs.length),ways=[];
-  for(let i=0;i<segs.length;i++){if(used[i])continue;used[i]=1;let pts=[segs[i].a,segs[i].b],extend=(front)=>{for(;;){const p=front?pts[0]:pts[pts.length-1],options=adj.get(key(p))||[],next=options.find(q=>!used[q.i]);if(!next)break;used[next.i]=1;if(front)pts.unshift(next.other);else pts.push(next.other)}};extend(false);extend(true);if(pts.length>1)ways.push({type:'way',id:`mvt-${i}`,geometry:pts})}return ways}
-async function realVectorCoast(bbox,radius,externalSignal){const {z,jobs}=realTileJobs(bbox,radius);if(!jobs.length||jobs.length>16)throw Error(`Zone trop large pour les tuiles (${jobs.length})`);realSetStatus(`Côte vectorielle · zoom ${z} · ${jobs.length} tuile(s)…`);const controller=new AbortController(),abort=()=>controller.abort();if(externalSignal){if(externalSignal.aborted)abort();else externalSignal.addEventListener('abort',abort,{once:true})}try{const meta=await fetch('https://tiles.openfreemap.org/planet',{headers:{Accept:'application/json'},signal:controller.signal});if(!meta.ok)throw Error(`OpenFreeMap TileJSON HTTP ${meta.status}`);const tilejson=await meta.json(),template=tilejson.tiles?.[0];if(!template)throw Error('TileJSON sans URL de tuile');let cursor=0;const results=Array(jobs.length);async function worker(){while(cursor<jobs.length&&!controller.signal.aborted){const i=cursor++,t=jobs[i],url=template.replace('{z}',t.z).replace('{x}',t.x).replace('{y}',t.y),r=await fetch(url,{headers:{Accept:'application/vnd.mapbox-vector-tile,application/x-protobuf'},signal:controller.signal});if(!r.ok)throw Error(`Tuile ${t.z}/${t.x}/${t.y} HTTP ${r.status}`);results[i]={...t,layers:decodeMVT(await r.arrayBuffer())}}}try{await Promise.all(Array.from({length:Math.min(6,jobs.length)},worker))}catch(e){controller.abort();throw e}if(controller.signal.aborted)throw Error('Requête OpenFreeMap annulée');const ways=realMvtOceanWays(results,bbox);if(!ways.length)throw Error('Aucun segment de côte océanique valide dans les tuiles');const center={lat:realCenter.lat,lon:realCenter.lon},shapes=realRingsToShapes(ways,bbox,center);if(!shapes.length)throw Error('La géométrie vectorielle ne forme aucun polygone terrestre dans la zone');return {shapes,source:'OpenFreeMap / OSM MVT',tiles:jobs.length,z}}finally{controller.abort();externalSignal?.removeEventListener('abort',abort)}}
+function realTileJobs(bbox,radius){/* Résolution vectorielle élevée pour la côte; plafonds calculés avec assez de tuiles et téléchargements en parallèle. */const z=radius<=6?14:radius<=12?13:radius<=24?12:radius<=48?11:10,[south,west,north,east]=bbox,a=realTileXY(west,north,z),b=realTileXY(east,south,z),seen=new Set(),out=[];for(let y=Math.floor(a.y);y<=Math.floor(b.y);y++)for(let x=Math.floor(a.x);x<=Math.floor(b.x);x++){const xx=(x%a.n+a.n)%a.n,k=`${z}/${xx}/${y}`;if(y>=0&&y<a.n&&!seen.has(k)){seen.add(k);out.push({z,x:xx,y})}}return {z,jobs:out}}
+/* Les polygones océaniques MVT portent déjà une frontière vectorielle à la résolution native.
+   Extraction des segments côtiers, retrait des seuls bords de découpe MVT, puis jonction par coordonnées WGS84.
+   Aucun échantillonnage ni contour sur grille n'est utilisé. */
+/* Découpe strictement un anneau MVT sur le carré [0, extent] x [0, extent] afin d'éliminer tout buffer de tuile. */
+function mvtClipRingToExtent(ring,E){
+  const clipEdge=(pts,inside,intersect)=>{if(!pts.length)return [];const out=[];let prev=pts[pts.length-1],prevIn=inside(prev);for(const cur of pts){const curIn=inside(cur);if(curIn){if(!prevIn)out.push(intersect(prev,cur));out.push(cur)}else if(prevIn)out.push(intersect(prev,cur));prev=cur;prevIn=curIn}return out};
+  let pts=ring.length>1&&ring[0][0]===ring[ring.length-1][0]&&ring[0][1]===ring[ring.length-1][1]?ring.slice(0,-1):ring.slice();
+  pts=clipEdge(pts,p=>p[0]>=0,(a,b)=>[0,a[1]+(b[1]-a[1])*(0-a[0])/((b[0]-a[0])||1)]);
+  pts=clipEdge(pts,p=>p[0]<=E,(a,b)=>[E,a[1]+(b[1]-a[1])*(E-a[0])/((b[0]-a[0])||1)]);
+  pts=clipEdge(pts,p=>p[1]>=0,(a,b)=>[a[0]+(b[0]-a[0])*(0-a[1])/((b[1]-a[1])||1),0]);
+  pts=clipEdge(pts,p=>p[1]<=E,(a,b)=>[a[0]+(b[0]-a[0])*(E-a[1])/((b[1]-a[1])||1),E]);
+  if(pts.length>=3)pts.push(pts[0].slice());
+  return pts;
+}
+function realMvtOceanWays(tileDatas,bbox){
+  const segs=[],eps=1e-4;
+  for(const t of tileDatas){
+    const layer=t.layers.find(l=>l.name==='water');if(!layer)continue;
+    const E=layer.extent||4096;
+    for(const f of layer.features){
+      if(f.type!==3||String(f.props.class||'').toLowerCase()!=='ocean')continue;
+      for(const rawRing of f.rings){
+        const ring=mvtClipRingToExtent(rawRing,E);
+        for(let i=1;i<ring.length;i++){
+          const [x1,y1]=ring[i-1],[x2,y2]=ring[i];
+          const onBorder=(Math.abs(x1)<eps&&Math.abs(x2)<eps)||(Math.abs(x1-E)<eps&&Math.abs(x2-E)<eps)||(Math.abs(y1)<eps&&Math.abs(y2)<eps)||(Math.abs(y1-E)<eps&&Math.abs(y2-E)<eps);
+          if(onBorder)continue;
+          const ll1=realTileLonLat(t.x+x1/E,t.y+y1/E,t.z),ll2=realTileLonLat(t.x+x2/E,t.y+y2/E,t.z);
+          segs.push({a:{lon:ll1[0],lat:ll1[1]},b:{lon:ll2[0],lat:ll2[1]}});
+        }
+      }
+    }
+  }
+  const key=p=>`${p.lon.toFixed(7)},${p.lat.toFixed(7)}`,outAdj=new Map(),inAdj=new Map();
+  segs.forEach((s,i)=>{const ka=key(s.a),kb=key(s.b);if(!outAdj.has(ka))outAdj.set(ka,[]);outAdj.get(ka).push(i);if(!inAdj.has(kb))inAdj.set(kb,[]);inAdj.get(kb).push(i)});
+  const used=new Uint8Array(segs.length),ways=[];
+  for(let i=0;i<segs.length;i++){if(used[i])continue;used[i]=1;const pts=[segs[i].a,segs[i].b];
+    for(;;){const k=key(pts[pts.length-1]),j=(outAdj.get(k)||[]).find(idx=>!used[idx]);if(j===undefined)break;used[j]=1;pts.push(segs[j].b)}
+    for(;;){const k=key(pts[0]),j=(inAdj.get(k)||[]).find(idx=>!used[idx]);if(j===undefined)break;used[j]=1;pts.unshift(segs[j].a)}
+    if(pts.length>1)ways.push({type:'way',id:`mvt-${i}`,geometry:pts});
+  }
+  return ways;
+}
+function realMvtVectorShapes(tileDatas,bbox,center){
+  const [south,west,north,east]=bbox,W=1024,H=1024,GW=W+2,GH=H+2,VSTRIDE=W+3;
+  const pxX=lon=>(lon-west)/(east-west)*W,pxY=lat=>(north-lat)/(north-south)*H;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d',{willReadFrequently:true});
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  for(const t of tileDatas){
+    const tl=realTileLonLat(t.x,t.y,t.z),br=realTileLonLat(t.x+1,t.y+1,t.z);
+    const rx0=Math.max(0,Math.round(pxX(tl[0]))),ry0=Math.max(0,Math.round(pxY(tl[1])));
+    const rx1=Math.min(W,Math.round(pxX(br[0]))),ry1=Math.min(H,Math.round(pxY(br[1])));
+    if(rx1<=rx0||ry1<=ry0)continue;
+    const layer=t.layers.find(l=>l.name==='water'),E=layer?.extent||4096,oceanRings=[];
+    if(layer){for(const f of layer.features){if(f.type===3&&String(f.props.class||'').toLowerCase()==='ocean')for(const r of f.rings)if(r.length>2)oceanRings.push(r)}}
+    if(!oceanRings.length){
+      if(!t.layers.some(l=>l.name==='landcover'||l.name==='landuse'||l.name==='place'||l.name==='building'))ctx.clearRect(rx0,ry0,rx1-rx0,ry1-ry0);
+      continue;
+    }
+    ctx.save();ctx.beginPath();ctx.rect(rx0,ry0,rx1-rx0,ry1-ry0);ctx.clip();
+    ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';ctx.beginPath();
+    for(const r of oceanRings){
+      for(let i=0;i<r.length;i++){
+        const [lon,lat]=realTileLonLat(t.x+r[i][0]/E,t.y+r[i][1]/E,t.z),x=pxX(lon),y=pxY(lat);
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.closePath();
+    }
+    ctx.fill('evenodd');ctx.restore();
+  }
+  const data=ctx.getImageData(0,0,W,H).data,land=new Uint8Array(GW*GH);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(data[(y*W+x)*4+3]>=128)land[(y+1)*GW+(x+1)]=1;
+  const edgesFrom=new Map(),pushEdge=(x1,y1,x2,y2,dx,dy)=>{const k=x1+y1*VSTRIDE;let a=edgesFrom.get(k);if(!a){a=[];edgesFrom.set(k,a)}a.push([x2,y2,dx,dy])};
+  for(let y=1;y<=H;y++)for(let x=1;x<=W;x++){
+    if(!land[y*GW+x])continue;
+    if(!land[(y-1)*GW+x])pushEdge(x,y,x+1,y,1,0);
+    if(!land[y*GW+(x+1)])pushEdge(x+1,y,x+1,y+1,0,1);
+    if(!land[(y+1)*GW+x])pushEdge(x+1,y+1,x,y+1,-1,0);
+    if(!land[y*GW+(x-1)])pushEdge(x,y+1,x,y,0,-1);
+  }
+  const pxNm=2*realRadius()/W,tol=Math.max(pxNm*.75,realRadius()/900),candidates=[];
+  while(edgesFrom.size){
+    const startKey=edgesFrom.keys().next().value,startList=edgesFrom.get(startKey),first=startList.shift();
+    if(!startList.length)edgesFrom.delete(startKey);
+    const sx=startKey%VSTRIDE,sy=(startKey-sx)/VSTRIDE,raw=[[sx,sy],[first[0],first[1]]];
+    let cx=first[0],cy=first[1],dx=first[2],dy=first[3];
+    for(;;){
+      const ck=cx+cy*VSTRIDE;if(ck===startKey)break;
+      const outs=edgesFrom.get(ck);if(!outs||!outs.length)break;
+      let idx=0;if(outs.length>1){const px=-dy,py=dx,found=outs.findIndex(o=>o[2]===px&&o[3]===py);if(found>=0)idx=found}
+      const ne=outs.splice(idx,1)[0];if(!outs.length)edgesFrom.delete(ck);
+      cx=ne[0];cy=ne[1];dx=ne[2];dy=ne[3];raw.push([cx,cy]);
+    }
+    if(raw.length<4)continue;
+    // Lissage 2 passes sur les sommets intérieurs de la grille pour éliminer l'effet escalier sans décaler les bords.
+    let smooth=raw.slice(0,-1);
+    const onBox=p=>p[0]<=1.01||p[0]>=W+.99||p[1]<=1.01||p[1]>=H+.99;
+    for(let pass=0;pass<2;pass++){
+      const n=smooth.length,next=Array(n);
+      for(let i=0;i<n;i++){
+        const cur=smooth[i];
+        if(onBox(cur)){next[i]=cur;continue}
+        const prev=smooth[(i-1+n)%n],nxt=smooth[(i+1)%n];
+        next[i]=[(prev[0]+2*cur[0]+nxt[0])*.25,(prev[1]+2*cur[1]+nxt[1])*.25];
+      }
+      smooth=next;
+    }
+    smooth.push(smooth[0].slice());
+    const proj=smooth.map(([vx,vy])=>realProject(north-(vy-1)/H*(north-south),west+(vx-1)/W*(east-west),center));
+    const area=realSignedArea(proj);
+    if(area>=-.004)continue; // ignore inland lakes (area > 0) and tiny artefacts
+    let pts=realSimplify(proj,tol);
+    if(pts.length>=4){
+      pts=realNormalizeOuterRing(pts);pts[pts.length-1]=pts[0].slice();
+      candidates.push({type:'polygon',points:pts,imported:true,source:'OpenFreeMap / MVT',_area:-area});
+    }
+  }
+  candidates.sort((a,b)=>b._area-a._area);
+  return candidates.map(({_area,...poly})=>poly);
+}
+function realCoastPointInShapes(lat,lon,shapes,center){const p=realProject(lat,lon,center);return (shapes||[]).some(s=>{if(s.type!=='polygon'||!Array.isArray(s.points)||s.points.length<4)return false;let inside=false;for(let i=0,j=s.points.length-1;i<s.points.length;j=i++){const a=s.points[i],b=s.points[j];if(((a[1]>p[1])!==(b[1]>p[1]))&&(p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]))inside=!inside}return inside})}
+/* Garde topologique Brest : l'intérieur urbain doit être terre et le point de rade mer. */
+function realValidateCoastShapes(shapes,bbox,center){if(!Array.isArray(shapes)||!shapes.length)throw Error('Aucune forme de côte');const probes=[[48.39,-4.49,true],[48.33,-4.55,false]],active=probes.filter(([lat,lon])=>lat>=bbox[0]&&lat<=bbox[2]&&lon>=bbox[1]&&lon<=bbox[3]);if(active.length===probes.length){for(const [lat,lon,expectedLand] of active){if(realCoastPointInShapes(lat,lon,shapes,center)!==expectedLand)throw Error(`Validation de côte inversée ou incohérente au point ${lat}, ${lon}`)}}return true}
+async function realVectorCoast(bbox,radius,externalSignal){const {z,jobs}=realTileJobs(bbox,radius);if(!jobs.length||jobs.length>512)throw Error(`Zone trop large pour les tuiles (${jobs.length})`);realProgressStart('coast',jobs.length);const controller=new AbortController(),abort=()=>controller.abort();if(externalSignal){if(externalSignal.aborted)abort();else externalSignal.addEventListener('abort',abort,{once:true})}try{const meta=await fetch('https://tiles.openfreemap.org/planet',{headers:{Accept:'application/json'},signal:controller.signal});if(!meta.ok)throw Error(`OpenFreeMap TileJSON HTTP ${meta.status}`);const tilejson=await meta.json(),template=tilejson.tiles?.[0];if(!template)throw Error('TileJSON sans URL de tuile');let cursor=0,done=0;const results=Array(jobs.length);async function worker(){while(cursor<jobs.length&&!controller.signal.aborted){const i=cursor++,t=jobs[i];try{const url=template.replace('{z}',t.z).replace('{x}',t.x).replace('{y}',t.y),r=await fetch(url,{headers:{Accept:'application/vnd.mapbox-vector-tile,application/x-protobuf'},signal:controller.signal});if(!r.ok)throw Error(`Tuile ${t.z}/${t.x}/${t.y} HTTP ${r.status}`);results[i]={...t,layers:decodeMVT(await r.arrayBuffer())}}catch(e){if(!controller.signal.aborted)realProgressRetry('coast',`Nouvelle tentative / relais… (${e.message||e})`);throw e}finally{if(!controller.signal.aborted){done++;realProgressUpdate('coast',done,jobs.length)}}}}try{await Promise.all(Array.from({length:Math.min(6,jobs.length)},worker))}catch(e){controller.abort();throw e}if(controller.signal.aborted)throw new DOMException('Aborted','AbortError');const center={lat:realCenter.lat,lon:realCenter.lon},shapes=realMvtVectorShapes(results,bbox,center);realValidateCoastShapes(shapes,bbox,center);return {shapes,source:'OpenFreeMap / OSM MVT',tiles:jobs.length,z}}finally{controller.abort();externalSignal?.removeEventListener('abort',abort)}}
 /*
  * Import haute résolution via Overpass API. Format demandé : JSON Overpass
  * {elements:[{type,id,tags,lat,lon,center,geometry:[{lat,lon}, ...]}]}.
@@ -3531,7 +3814,7 @@ async function realVectorCoast(bbox,radius,externalSignal){const {z,jobs}=realTi
 const OVERPASS_INTERPRETERS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
 const OVERPASS_ATTEMPTS_PER_MIRROR=1;
 const OVERPASS_RETRY_DELAY_MS=0;
-const OVERPASS_REQUEST_TIMEOUT_MS=30000; // délai minimum par miroir : 30 s
+const OVERPASS_REQUEST_TIMEOUT_MS=16000; // limite par miroir en concurrence : on ne cumule plus 30 s par relais
 function overpassBeaconType(tags={}){
   const value=(...keys)=>keys.map(k=>String(tags[k]??'').trim().toLowerCase()).find(Boolean)||'';
   const type=value('seamark:type');
@@ -3577,13 +3860,12 @@ function overpassBeaconElements(elements,center){
   return realDeduplicateNearby(candidates,.0081);
 }
 function realDeduplicateNearby(items,threshold=.0027){const out=[];for(const b of items){const i=out.findIndex(q=>q.type===b.type&&Math.hypot(q.x-b.x,q.y-b.y)<threshold);if(i<0)out.push(b);else if((b._priority||0)>(out[i]._priority||0))out[i]=b}return out.map(({_priority,...b})=>b)}
-/* Interroge les miroirs Overpass séquentiellement : aucun appel en rafale. */
+/* Interroge tous les miroirs Overpass en parallèle; premier succès gagnant, les requêtes restantes sont annulées. */
 async function realOverpassQuery(query,label,externalSignal){
-  const errors=[];
-  for(const mirror of OVERPASS_INTERPRETERS){
-    if(externalSignal?.aborted)throw new DOMException('Aborted','AbortError');
-    const controller=new AbortController();
-    const relayAbort=()=>controller.abort();
+  if(externalSignal?.aborted)throw new DOMException('Aborted','AbortError');
+  const controllers=OVERPASS_INTERPRETERS.map(()=>new AbortController());
+  const tasks=OVERPASS_INTERPRETERS.map(async(mirror,index)=>{
+    const controller=controllers[index],relayAbort=()=>controller.abort();
     externalSignal?.addEventListener('abort',relayAbort,{once:true});
     const timer=setTimeout(()=>controller.abort(),OVERPASS_REQUEST_TIMEOUT_MS);
     try{
@@ -3592,12 +3874,17 @@ async function realOverpassQuery(query,label,externalSignal){
       const parsed=await response.json();if(parsed?.remark)throw Error(`Overpass : ${parsed.remark}`);
       return {data:parsed,mirror};
     }catch(e){
-      if(externalSignal?.aborted)throw e;
-      errors.push(`${mirror}: ${e?.name==='AbortError'?'délai dépassé (30 s)':e?.message||String(e)}`);
+      if(externalSignal?.aborted)throw new DOMException('Aborted','AbortError');
+      const why=e?.name==='AbortError'?`délai dépassé (${OVERPASS_REQUEST_TIMEOUT_MS/1000} s)`:e?.message||String(e);
+      throw Error(`${mirror}: ${why}`);
     }finally{clearTimeout(timer);externalSignal?.removeEventListener('abort',relayAbort)}
-  }
-  const lastError=errors.join(' · ')||'Tous les miroirs Overpass ont échoué';
-  console.warn(`[Import de zone] ${label}: ${lastError}`);throw Error(lastError);
+  });
+  try{return await Promise.any(tasks)}
+  catch(e){
+    if(externalSignal?.aborted)throw new DOMException('Aborted','AbortError');
+    const errors=(e.errors||[]).map(x=>x.message||String(x)),message=errors.join(' · ')||'Tous les miroirs Overpass ont échoué';
+    console.warn(`[Import de zone] ${label}: ${message}`);throw Error(message);
+  }finally{controllers.forEach(c=>c.abort())}
 }
 const OSM_MAP_URL='https://api.openstreetmap.org/api/0.6/map.json';
 /* Cellules OSM map d'au plus 0,05° par côté; le plafond effectif reste 50 000 nœuds/cellule. */
@@ -3616,12 +3903,12 @@ async function realZoneCachePut(record){try{const db=await realZoneDb();await ne
 /* Agrège les effectifs par type pour la fiche de zone affichée après l’import ou depuis le cache. */
 function realZoneCounts(beacons=[]){return beacons.reduce((a,b)=>{const t=b.type||'inconnu';a[t]=(a[t]||0)+1;return a},{})}
 /* Rend la fiche d’import (types, bbox, sources effectives, mode côte, heure); appelée après cache et import. */
-function realShowZoneRecord(record,cached=false){const el=$('realZoneRecord');if(!el)return;const labels={port:'bâbord',starboard:'tribord',north:'cardinale N',south:'cardinale S',east:'cardinale E',west:'cardinale O',isolated:'danger isolé',wreck:'épave',safe:'eaux saines',special:'spéciale',preferred_starboard:'chenal préféré tribord',preferred_port:'chenal préféré bâbord'};const counts=Object.entries(record.counts||realZoneCounts(record.beacons)).map(([k,v])=>`${labels[k]||k} ${v}`).join(' · ')||'aucune balise';const stamp=new Date(record.savedAt||Date.now()).toLocaleString('fr-FR');el.textContent=`Fiche de zone${cached?' · cache':''} · ${counts} · bbox ${record.bbox.map(v=>Number(v).toFixed(4)).join(', ')} · source(s) ${record.sources?.join(' + ')||record.source||'inconnue'} · côte ${record.coastMode||'HR'} · ${stamp}`}
+function realShowZoneRecord(record,cached=false){const el=$('realZoneRecord');if(!el)return;const labels={port:'bâbord',starboard:'tribord',north:'cardinale N',south:'cardinale S',east:'cardinale E',west:'cardinale O',isolated:'danger isolé',wreck:'épave',safe:'eaux saines',special:'spéciale',preferred_starboard:'chenal préféré tribord',preferred_port:'chenal préféré bâbord'};const counts=Object.entries(record.counts||realZoneCounts(record.beacons)).map(([k,v])=>`${labels[k]||k} ${v}`).join(' · ')||'aucune balise';const stamp=new Date(record.savedAt||Date.now()).toLocaleString('fr-FR');const src=[record.coastSource,record.sources?.join(' + ')||record.source].filter(Boolean).join(' · ');el.textContent=`Fiche de zone${cached?' · cache':''} · ${counts} · bbox ${record.bbox.map(v=>Number(v).toFixed(4)).join(', ')} · source(s) ${src||'inconnue'} · côte ${record.coastMode||'HR'} · ${stamp}`}
 async function realZoneCachedLoad(requiredSourcePrefix=''){const bbox=realZoneBbox(),hash=realZoneHash(bbox),r=await realZoneCacheGet(hash);if(!r||requiredSourcePrefix&&!String(r.source||'').startsWith(requiredSourcePrefix))return null;const c={lat:realCenter.lat,lon:realCenter.lon};snapshot();E.coastShapes=[...(E.coastShapes||[]),...(r.shapes||[])];E.coast=[];E.balises=[...(E.balises||[]),...(r.beacons||[]).filter(b=>b&&b.type!=='light')];selected=(r.shapes||[]).length?{kind:'shape',index:E.coastShapes.length-1}:null;changed();draw();realShowZoneRecord(r,true);realSetStatus(`Rechargement instantané · ${r.shapes?.length||0} forme(s) · ${r.beacons?.length||0} balise(s) depuis le cache local`);return {...r,cached:true}}
-async function realZoneCacheSave(source,bbox,shapes,beacons){const record={zoneHash:realZoneHash(bbox),bbox:bbox.slice(),center:{lat:realCenter.lat,lon:realCenter.lon},radius:realRadius(),source,formatVersion:8,savedAt:Date.now(),shapes:JSON.parse(JSON.stringify(shapes||[])),beacons:JSON.parse(JSON.stringify((beacons||[]).filter(b=>b&&b.type!=='light')))};record.counts=realZoneCounts(record.beacons);await realZoneCachePut(record);realShowZoneRecord(record,false);return record}
+async function realZoneCacheSave(source,bbox,shapes,beacons,meta={}){const record={zoneHash:realZoneHash(bbox),bbox:bbox.slice(),center:{lat:realCenter.lat,lon:realCenter.lon},radius:realRadius(),source,coastMode:meta.coastMode,coastSource:meta.coastSource,sources:meta.sources,includeBeacons:meta.includeBeacons,formatVersion:12,savedAt:Date.now(),shapes:JSON.parse(JSON.stringify(shapes||[])),beacons:JSON.parse(JSON.stringify((beacons||[]).filter(b=>b&&b.type!=='light')))};record.counts=realZoneCounts(record.beacons);await realZoneCachePut(record);realShowZoneRecord(record,false);return record}
 /* Découpe une bbox en cellules modestes pour distribuer les requêtes coastline en parallèle. */
 /* Découpe la bbox de la sélection en cellules Overpass afin de limiter chaque requête côte HR; appelée par realImportZone. */
-function realCoastCells(bbox,maxSpan=.20){const [s,w,n,e]=bbox,rows=Math.max(1,Math.ceil((n-s)/maxSpan)),cols=Math.max(1,Math.ceil((e-w)/maxSpan)),cells=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)cells.push([s+(n-s)*y/rows,w+(e-w)*x/cols,s+(n-s)*(y+1)/rows,w+(e-w)*(x+1)/cols]);return cells}
+function realCoastCells(bbox,maxSpan=(realRadius()<=12?1.0:.75)){const [s,w,n,e]=bbox,rows=Math.max(1,Math.ceil((n-s)/maxSpan)),cols=Math.max(1,Math.ceil((e-w)/maxSpan)),cells=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)cells.push([s+(n-s)*y/rows,w+(e-w)*x/cols,s+(n-s)*(y+1)/rows,w+(e-w)*(x+1)/cols]);return cells}
 /* Alias conservé pour compatibilité interne : l’import historique délègue désormais au flux automatique. */
 async function realLoadOverpass(){return realImportZone()}
 
@@ -3658,48 +3945,86 @@ function shomBeaconType(layer,properties={}){
 }
 function shomGeometryPoints(geometry){if(!geometry)return [];if(geometry.type==='Point')return [geometry.coordinates];if(geometry.type==='MultiPoint')return geometry.coordinates||[];if(geometry.type==='GeometryCollection')return (geometry.geometries||[]).flatMap(shomGeometryPoints);return []}
 /* Sources de balisage : SHOM (Cartes et données du SHOM) pour la France, complété par OpenSeaMap. */
-async function realLoadShom(bbox=realZoneBbox(),center={lat:realCenter.lat,lon:realCenter.lon}){
-  const jobs=SHOM_LAYERS.map(async([layer,type])=>{const url=new URL(SHOM_WFS_URL);url.search=new URLSearchParams({service:'WFS',version:'1.0.0',request:'GetFeature',typeName:`BALISAGE_BDD_WFS:${layer}`,outputFormat:'application/json',srsName:'EPSG:4326',bbox:`${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]},EPSG:4326`,maxFeatures:'5000'});const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),OVERPASS_REQUEST_TIMEOUT_MS);try{const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error(`SHOM ${layer} : HTTP ${response.status}`);const data=await response.json();if(data?.exception||data?.exceptions)throw Error(`Erreur WFS SHOM (${layer})`);return (data.features||[]).flatMap(f=>shomGeometryPoints(f.geometry).map(c=>({coordinates:c,properties:f.properties||{},layer,type})))}finally{clearTimeout(timer)}});
-  const settled=await Promise.allSettled(jobs),found=settled.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);if(!found.length)throw Error(settled.find(x=>x.status==='rejected')?.reason?.message||'Aucune balise SHOM exploitable');
-  return found.flatMap(item=>{const canonical=shomBeaconType(item.layer,item.properties);if(!canonical)return [];const [lon,lat]=item.coordinates.map(Number);if(!Number.isFinite(lat)||!Number.isFinite(lon))return [];const [x,y]=realProject(lat,lon,center);return [{x:+x.toFixed(4),y:+y.toFixed(4),type:canonical,intensity:100,source:'SHOM'}]});
+async function realLoadShom(bbox=realZoneBbox(),center={lat:realCenter.lat,lon:realCenter.lon},signal=null){
+  let done=0;const jobs=SHOM_LAYERS.map(async([layer,type])=>{if(signal?.aborted)throw new DOMException('Aborted','AbortError');const url=new URL(SHOM_WFS_URL);url.search=new URLSearchParams({service:'WFS',version:'1.0.0',request:'GetFeature',typeName:`BALISAGE_BDD_WFS:${layer}`,outputFormat:'application/json',srsName:'EPSG:4326',bbox:`${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]},EPSG:4326`,maxFeatures:'5000'});const controller=new AbortController(),relay=()=>controller.abort();signal?.addEventListener('abort',relay,{once:true});const timer=setTimeout(()=>controller.abort(),OVERPASS_REQUEST_TIMEOUT_MS);try{const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error(`SHOM ${layer} : HTTP ${response.status}`);const data=await response.json();if(data?.exception||data?.exceptions)throw Error(`Erreur WFS SHOM (${layer})`);return (data.features||[]).flatMap(f=>shomGeometryPoints(f.geometry).map(c=>({coordinates:c,properties:f.properties||{},layer,type})))}finally{clearTimeout(timer);signal?.removeEventListener('abort',relay);done++;realProgressUpdate('beacon',done,SHOM_LAYERS.length)}});
+  const settled=await Promise.allSettled(jobs);if(signal?.aborted)throw new DOMException('Aborted','AbortError');const found=settled.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);if(!found.length)throw Error(settled.find(x=>x.status==='rejected')?.reason?.message||'Aucune balise SHOM exploitable');return found.flatMap(item=>{const canonical=shomBeaconType(item.layer,item.properties);if(!canonical)return [];const [lon,lat]=item.coordinates.map(Number);if(!Number.isFinite(lat)||!Number.isFinite(lon))return [];const [x,y]=realProject(lat,lon,center);return [{x:+x.toFixed(4),y:+y.toFixed(4),type:canonical,intensity:100,source:'SHOM'}]});
 }
 /* Complète les sources et charge la zone en une seule opération, sans option utilisateur. */
 function realIsMetropolitanFrance(bbox){const [south,west,north,east]=bbox;return west<=9.5&&east>=-5&&south<=51.5&&north>=41}
 /* Agrège les sources réellement disponibles et déduplique les points superposés (même type, < 0,04 NM). */
 function realAggregateBeacons(...groups){const out=[];for(const b of realDeduplicateNearby(groups.flat())){if(!b||!Number.isFinite(+b.x)||!Number.isFinite(+b.y))continue;if(out.some(q=>q.type===b.type&&Math.hypot(q.x-b.x,q.y-b.y)<.04))continue;out.push(b)}return out}
+let realImportController=null,realImportStarted=0,realImportStats={coast:{done:0,total:0,times:[]},beacon:{done:0,total:0,times:[]}},realImportMode='simple',realImportCancelled=false,realUseSimpleAfterCancel=false;
+function realProgressStart(kind,total){const p=realImportStats[kind];p.done=0;p.total=total;p.times=[];p.startedAt=Date.now();realProgressRender(kind,'Estimation en cours…')}
+function realProgressUpdate(kind,done,total){const p=realImportStats[kind];if(done>p.done)p.times.push((Date.now()-(p.startedAt||Date.now()))/Math.max(1,done));p.done=done;p.total=total;const avg=p.times.length?p.times.reduce((a,b)=>a+b,0)/p.times.length:null,remaining=avg==null?'estimation en cours…':`reste ~${realFormatDuration(Math.max(0,(total-done)*avg/1000))}`;realProgressRender(kind,`${done} / ${total} ${kind==='coast'?'tuiles':'zones'} · ${remaining}`)}
+function realProgressRetry(kind,message){const p=realImportStats[kind];realProgressRender(kind,`${p.done} / ${p.total||'?'} ${kind==='coast'?'tuiles':'zones'} · nouvelle tentative… ${message}`)}
+function realProgressRender(kind,text){const prefix=kind==='coast'?'realCoast':'realBeacon',progress=$(prefix+'Progress'),label=$(prefix+'ProgressText');if(progress){progress.max=Math.max(1,realImportStats[kind].total);progress.value=realImportStats[kind].done}if(label)label.textContent=text}
+function realFormatDuration(seconds){const s=Math.max(0,Math.round(seconds)),m=Math.floor(s/60),r=s%60;return m?`${m} min ${r} s`:`${r} s`}
+function realImportGrid(bbox,parts=4){const [s,w,n,e]=bbox,cells=[];for(let y=0;y<parts;y++)for(let x=0;x<parts;x++)cells.push([s+(n-s)*y/parts,w+(e-w)*x/parts,s+(n-s)*(y+1)/parts,w+(e-w)*(x+1)/parts]);return cells}
+function realApplyImported(shapes,beacons){snapshot();E.coastShapes=[...(E.coastShapes||[]),...(shapes||[])];E.coast=[];if(beacons?.length)E.balises=[...(E.balises||[]),...beacons];selected=shapes?.length?{kind:'shape',index:E.coastShapes.length-1}:null;changed();draw()}
+function realProgressInit(){realImportStarted=Date.now();realImportStats={coast:{done:0,total:0,times:[]},beacon:{done:0,total:0,times:[]}};$('realProgress')?.classList.remove('hidden');realProgressRender('coast','En attente');realProgressRender('beacon','En attente')}
+function realSimpleShapes(){const shapes=realOfflineShapes({lat:realCenter.lat,lon:realCenter.lon},realRadius());if(!shapes.length)throw Error('Aucune côte locale disponible pour cette zone (données coast_data.js manquantes ou zone hors couverture).');return shapes}
 /* Import automatique de côte HR en cellules Overpass; en échec, bascule vers NE_COAST_RINGS et alerte.
    Récupère le balisage SHOM et OpenSeaMap, puis inscrit la fiche. */
 async function realImportZone(){
-  realSetStatus('Recherche de côte haute résolution…');
-  const cached=await realZoneCachedLoad();if(cached)return {...cached,fallback:cached.coastMode==='BR'};
-  const center={lat:realCenter.lat,lon:realCenter.lon},bbox=realZoneBbox(),cells=realCoastCells(bbox),france=realIsMetropolitanFrance(bbox);let shapes=[],coastMode='HR',coastSource='',coastError='',shomError='',beaconOverpassError='',beaconOsmError='';
-  const coastErrors=[];
-  try{const result=await realVectorCoast(bbox,realRadius());shapes=result.shapes;coastSource=result.source;}
-  catch(e){coastErrors.push(`OpenFreeMap: ${e?.message||e}`);
-    const raceController=new AbortController();
-      const osmFallback=(async()=>{const els=await realOsmMapData(bbox,'côte OSM officielle',raceController.signal),ways=realOsmCoastWays(els),s=realRingsToShapes(ways,bbox,center);if(!s.length)throw Error('API OSM : aucune forme côtière exploitable');return {shapes:s,source:'API OSM'}})();
-      const overpassFallback=(async()=>{let next=0;const results=Array(cells.length),errors=[];async function worker(){while(next<cells.length&&!raceController.signal.aborted){const i=next++,cell=cells[i],q=`[out:json][timeout:25];way[\"natural\"=\"coastline\"](${cell.join(',')});out geom;`;try{results[i]=await realOverpassQuery(q,'côte',raceController.signal)}catch(error){if(!raceController.signal.aborted)errors.push(error.message||String(error));results[i]=null}}}await Promise.all(Array.from({length:Math.min(2,cells.length)},worker));if(raceController.signal.aborted)throw Error('Overpass annulé');const ways=results.flatMap(r=>r?.data?.elements||[]),unique=[...new Map(ways.map(w=>[`${w.type}/${w.id}`,w])).values()],s=realRingsToShapes(unique.filter(w=>w.type==='way'&&w.tags?.natural==='coastline'&&w.geometry?.length>1),bbox,center);if(!s.length)throw Error(`Overpass : aucun polygone côtier exploitable${errors.length?` · ${errors.join(' · ')}`:''}`);return {shapes:s,source:'Overpass OSM'}})();
-      try{const winner=await Promise.any([osmFallback,overpassFallback]);shapes=winner.shapes;coastSource=winner.source;raceController.abort();}
-      catch(fallbackErrors){raceController.abort();const why=(fallbackErrors.errors||[]).map(x=>x?.message||x).join(' · ');coastErrors.push(why);}
+  realImportController=new AbortController();realImportCancelled=false;realUseSimpleAfterCancel=false;realProgressInit();
+  const signal=realImportController.signal,center={lat:realCenter.lat,lon:realCenter.lon},bbox=realZoneBbox(),includeBeacons=$('realImportBeacons')?.checked!==false;
+  realImportMode=document.querySelector('input[name="realCoastMode"]:checked')?.value||'simple';let shapes=[],coastSource='',coastError='',beacons=[],sources=[];
+  const wantedCoastMode=realImportMode==='simple'?'locale':'HR';
+  const cached=await realZoneCacheGet(realZoneHash(bbox));
+  if(cached&&cached.formatVersion>=12&&cached.coastMode===wantedCoastMode&&(cached.includeBeacons===includeBeacons||(!includeBeacons&&Array.isArray(cached.shapes)&&cached.shapes.length))){
+    const cachedShapes=cached.shapes||[],cachedBeacons=includeBeacons?(cached.beacons||[]):[];
+    realApplyImported(cachedShapes,cachedBeacons);
+    realProgressStart('coast',1);realProgressUpdate('coast',1,1);
+    realProgressStart('beacon',1);realProgressUpdate('beacon',1,1);
+    realShowZoneRecord(cached,true);
+    const summary=`Cache local · Côte : ${cachedShapes.length} forme(s), Balisage : ${cachedBeacons.length} balise(s)`;
+    realSetStatus(summary);
+    return {shapes:cachedShapes,beacons:cachedBeacons,fallback:false,sources:cached.sources||[],coastMode:cached.coastMode,coastSource:cached.coastSource||'Cache local',record:cached,summary,cached:true};
   }
-  if(!shapes.length){coastError=coastErrors.join(' · ');coastMode='BR';shapes=realOfflineShapes(center,realRadius());if(!shapes.length)throw Error(`Échec côte haute résolution et repli embarqué vide · ${coastError}`)}
-  const beaconJob=(async()=>{let localShom=[],localOsm=[],sources=[];if(france){try{localShom=await realLoadShom(bbox,center);if(localShom.length)sources.push('SHOM')}catch(e){shomError=e.message||String(e)}}
-    if(localShom.length)return {shom:localShom,osm:[],sources};
-    const q=`[out:json][timeout:25];(nwr[\"seamark:type\"~\"^(buoy|beacon)_(lateral|cardinal|isolated_danger|safe_water|special_purpose|preferred_channel)$|^beacon$|^daymark$|^wreck$\"](${bbox.join(',')});nwr[\"seamark:buoy_lateral:category\"~\"^(port|starboard|preferred_channel|preferred_channel_port|preferred_channel_starboard)$\"](${bbox.join(',')});nwr[\"seamark:beacon_lateral:category\"~\"^(port|starboard|preferred_channel|preferred_channel_port|preferred_channel_starboard)$\"](${bbox.join(',')}););out center geom;`;
-    try{const result=await realOverpassQuery(q,'balisage'),parsed=overpassBeaconElements(result.data?.elements||[],center).map(b=>({...b,source:'OpenSeaMap'}));if(parsed.length){sources.push('OpenSeaMap');return {shom:[],osm:realDeduplicateNearby(parsed,.0081),sources}}}catch(e){beaconOverpassError=e.message||String(e)}
-    try{const elements=await realOsmMapData(bbox,'balisage OSM'),parsed=overpassBeaconElements(realOsmSeamarkElements(elements),center).map(b=>({...b,source:'OpenStreetMap'}));if(parsed.length){sources.push('OpenStreetMap');localOsm=realDeduplicateNearby(parsed,.0081)}}catch(e){beaconOsmError=e.message||String(e)}
-    return {shom:[],osm:localOsm,sources};})();
-  const {shom,osm,sources}=await beaconJob,beacons=realAggregateBeacons(shom,osm);
-  // Les feux sont exclus par classification; la fusion ne conserve que des types de marque.
-  const merged=realDeduplicateNearby(beacons.filter(b=>b&&b.type!=='light').map(b=>({...b,_priority:/^(?:port|starboard|preferred_|north|south|east|west|isolated|safe|special|wreck)/.test(b.type)?2:1})),.0081);beacons.splice(0,beacons.length,...merged);
-  snapshot();E.coastShapes=[...(E.coastShapes||[]),...shapes];E.coast=[];if(beacons.length)E.balises=[...(E.balises||[]),...beacons];selected=shapes.length?{kind:'shape',index:E.coastShapes.length-1}:null;changed();draw();
-  const sourceLabel=sources.join(' + ')||'aucun balisage';const record=await realZoneCacheSave(sourceLabel,bbox,shapes,beacons);record.sources=sources;record.coastMode=coastMode;record.coastSource=coastSource;record.savedAt=Date.now();record.counts=realZoneCounts(beacons);realShowZoneRecord(record);await realZoneCachePut(record);
-  const summary=`${shapes.length} forme(s) · ${beacons.length} balise(s) · côte ${coastMode} · source ${coastSource||'données embarquées'} · balisage ${sourceLabel}`;
-  const fallbackMessage=coastMode==='BR'?'Échec des trois sources haute résolution · repli basse résolution (données embarquées)':'';
-  const beaconFailures=[shomError&&`SHOM: ${shomError}`,beaconOverpassError&&`Overpass: ${beaconOverpassError}`,beaconOsmError&&`API OSM: ${beaconOsmError}`].filter(Boolean).join(' · ');const beaconAlert=!beacons.length?` · Aucun balisage exploitable${beaconFailures?` (${beaconFailures})`:''}`:'';
-  realSetStatus(`${fallbackMessage}${beaconAlert}${coastError?` · ${coastError}`:''} · ${summary}`,!!(fallbackMessage||beaconAlert));
-  return {shapes,beacons,fallback:coastMode==='BR',sources,coastMode,coastSource,record};
+  if(realImportMode==='simple'){
+    realProgressRender('coast','Côte locale · aucune requête réseau');shapes=realSimpleShapes();realProgressUpdate('coast',1,1);coastSource='Données locales embarquées';
+  }else{
+    realSetStatus('Import de la côte précise en ligne · OpenFreeMap en priorité…');
+    try{const result=await realVectorCoast(bbox,realRadius(),signal);shapes=result.shapes;coastSource=result.source}
+    catch(mvtErr){
+      if(signal.aborted)throw mvtErr;
+      coastError=mvtErr.message||String(mvtErr);
+      realSetStatus('Repli sur OpenStreetMap (Overpass)…');
+      const cells=realCoastCells(bbox),results=Array(cells.length),errors=[];realProgressStart('coast',cells.length);let next=0,coastDone=0;
+      async function osmCoastWorker(){while(next<cells.length&&!signal.aborted){const i=next++,cell=cells[i],q=`[out:json][timeout:25];way["natural"="coastline"](${cell.join(',')});out geom;`;try{const r=await realOverpassQuery(q,'côte',signal);results[i]=r.data?.elements||[]}catch(error){if(!signal.aborted){errors.push(error.message||String(error));realProgressRetry('coast',`Nouvelle tentative / relais… zone ${i+1}/${cells.length}`)}results[i]=[]}finally{if(!signal.aborted){coastDone++;realProgressUpdate('coast',coastDone,cells.length)}}}}
+      await Promise.all(Array.from({length:Math.min(2,cells.length)},osmCoastWorker));if(signal.aborted)throw new DOMException('Aborted','AbortError');
+      const unique=[...new Map(results.flat().map(w=>[`${w.type}/${w.id}`,w])).values()];
+      const osmWays=unique.filter(w=>w.type==='way'&&w.tags?.natural==='coastline'&&w.geometry?.length>1);
+      const tol=Math.max(.006,realRadius()/1600);
+      shapes=osmWays.length?realRingsToShapes(osmWays,bbox,center,true,'Overpass OSM',tol):[];
+      try{realValidateCoastShapes(shapes,bbox,center);coastSource='Overpass OSM';coastError=''}
+      catch(validationError){
+        coastError=[coastError,validationError.message||String(validationError),...errors].filter(Boolean).join(' · ');
+        shapes=realSimpleShapes();realValidateCoastShapes(shapes,bbox,center);
+        coastSource='Données locales embarquées';
+        realSetStatus(`Échec de la côte précise : repli sur la côte simplifiée locale. ${coastError}`,true);
+      }
+    }
+    if(signal.aborted)throw new DOMException('Aborted','AbortError');
+  }
+  if(realImportMode==='simple')realSetStatus('Côte simplifiée locale prête · aucune requête réseau pour la côte.');
+  if(includeBeacons){const france=realIsMetropolitanFrance(bbox);let shomError='';
+    if(france){realProgressStart('beacon',SHOM_LAYERS.length);try{const a=await realLoadShom(bbox,center,signal);if(a.length){beacons=a;sources.push('SHOM')}}catch(e){if(signal.aborted)throw e;shomError=e.message||String(e)}}
+    if(!beacons.length){const parts=realRadius()<=12?1:realRadius()<=24?2:3,cells=realImportGrid(bbox,parts),results=Array(cells.length),errors=[];realProgressStart('beacon',cells.length);let next=0,done=0;
+      async function worker(){while(next<cells.length&&!signal.aborted){const i=next++,cell=cells[i],q=`[out:json][timeout:25];(nwr["seamark:type"~"^(buoy|beacon)_(lateral|cardinal|isolated_danger|safe_water|special_purpose|preferred_channel)$|^beacon$|^daymark$|^wreck$"](${cell.join(',')});nwr["seamark:buoy_lateral:category"~"^(port|starboard|preferred_channel|preferred_channel_port|preferred_channel_starboard)$"](${cell.join(',')});nwr["seamark:beacon_lateral:category"~"^(port|starboard|preferred_channel|preferred_channel_port|preferred_channel_starboard)$"](${cell.join(',')}););out center geom;`;try{const r=await realOverpassQuery(q,'balisage',signal);results[i]=r.data?.elements||[];done++;realProgressUpdate('beacon',done,cells.length)}catch(e){if(!signal.aborted){errors.push(e.message||String(e));realProgressRetry('beacon',`Nouvelle tentative / relais… zone ${i+1}/${cells.length}`)}results[i]=[]}}}
+      await Promise.all(Array.from({length:Math.min(3,cells.length)},worker));if(signal.aborted)throw new DOMException('Aborted','AbortError');const elements=[...new Map(results.flat().map(el=>[`${el.type}/${el.id}`,el])).values()],parsed=overpassBeaconElements(elements,center).map(b=>({...b,source:'OpenSeaMap'}));if(parsed.length){beacons=realAggregateBeacons(parsed);sources.push('OpenSeaMap')}else if(errors.length)realSetStatus(`Zone sans balisage · ${shomError?`SHOM : ${shomError} · `:''}${errors.join(' · ')}`,true);
+    }
+  }else{realProgressStart('beacon',1);realProgressUpdate('beacon',1,1);realProgressRender('beacon','Import désactivé · aucune requête balisage')}
+  if(signal.aborted)throw new DOMException('Aborted','AbortError');realApplyImported(shapes,beacons);
+  const duration=realFormatDuration((Date.now()-realImportStarted)/1000),record={bbox,shapes,beacons,counts:realZoneCounts(beacons),sources,coastMode:wantedCoastMode,coastSource,includeBeacons,savedAt:Date.now(),source:sources.join(' + ')||'aucun balisage'};
+  try{await realZoneCacheSave(record.source,bbox,shapes,beacons,{coastMode:wantedCoastMode,coastSource,sources,includeBeacons})}catch(e){console.warn('[Cache balisage]',e)}
+  realShowZoneRecord(record);const coastZones=realImportMode==='precise'?`${realImportStats.coast.done}/${realImportStats.coast.total} zones`:'locale';
+  const summary=`Côte : ${coastZones}${coastError?' · repli simplifié':''}, Balisage : ${beacons.length} balises, durée ${duration}`;
+  if(includeBeacons&&!beacons.length)realSetStatus(`Zone sans balisage · ${summary}`,true);else if(coastError)realSetStatus(`Côte précise indisponible : repli sur la côte simplifiée locale. ${summary}`,true);else realSetStatus(summary);
+  return {shapes,beacons,fallback:!!coastError||realImportMode==='simple',sources,coastMode:record.coastMode,coastSource,record,summary};
 }
+async function realCancelImport(){if(!realImportController)return;const precise=realImportMode==='precise';realUseSimpleAfterCancel=precise&&confirm('Import annulé. Appliquer la côte simplifiée locale à la place ?');realImportCancelled=true;realImportController.abort();realSetStatus('Annulation des requêtes…')}
+
 
 /**
  * Rôle : fonction realValidate; voir le contexte de définition pour l’opération précise.
@@ -3708,10 +4033,11 @@ async function realImportZone(){
  * Appelant : gestionnaire enregistré via addEventListener.
  */
 async function realValidate(){
-  const button=$('realValidate');button.disabled=true;
-  try{const result=await realImportZone();if(result.beacons.length){closeReal();if(result.fallback)toast('Repli sur la côte basse résolution (données embarquées)');else toast(`Côte haute résolution importée · ${result.beacons.length} balise(s)`)}else{realSetStatus('Aucun balisage exploitable trouvé dans cette zone.'+(result.fallback?' Repli côte basse résolution effectué.':''),true);toast('Aucun balisage exploitable trouvé dans cette zone');}}
-  catch(e){const message=e.message||String(e);console.warn('[Import automatique de zone]',message);realSetStatus(message,true)}
-  finally{button.disabled=false}
+  const button=$('realValidate'),cancel=$('realCancelImport');button.disabled=true;cancel?.classList.remove('hidden');
+  try{const result=await realImportZone();realSetStatus(result.summary);closeReal();toast(result.summary)}
+  catch(e){if(e?.name==='AbortError'||realImportCancelled){if(realUseSimpleAfterCancel&&realImportMode==='precise'){try{const shapes=realSimpleShapes();realApplyImported(shapes,[]);realSetStatus('Import annulé : côte simplifiée locale appliquée · balisage annulé.');toast('Côte simplifiée appliquée après annulation')}catch(localError){realSetStatus(localError.message||String(localError),true)}}else realSetStatus('Import annulé.');}
+    else{const message=e.message||String(e);console.warn('[Import automatique de zone]',message);realSetStatus(message,true)}}
+  finally{button.disabled=false;cancel?.classList.add('hidden');realImportController=null}
 }
 /**
  * Rôle : fonction closeReal; voir le contexte de définition pour l’opération précise.
@@ -4331,7 +4657,7 @@ $('realCoast').onclick=realOpen;
 /* rainCancel removed */
 if($('rainIntensity'))$('rainIntensity').oninput=(e)/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} e Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{const v=Math.round(+e.target.value||0);const val=$('rainIntensityVal');if(val)val.textContent=v;if(rainEdit!=null){const z=E.rainZones[rainEdit.index];if(z){z.intensity=v;changed();draw();}}};
 if($('rainEditDelete'))$('rainEditDelete').onclick=()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{if(rainEdit==null)return;snapshot();E.rainZones.splice(rainEdit.index,1);changed();closeRainEdit();toast('Zone de pluie supprimée')};
-if($('rainEditCancel'))$('rainEditCancel').onclick=closeRainEdit;if($('rainEditOk'))$('rainEditOk').onclick=closeRainEdit;if($('rainEditClose'))$('rainEditClose').onclick=closeRainEdit;$('realClose').onclick=closeReal;$('realModal').addEventListener('click',e/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} e Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{if(e.target===$('realModal'))closeReal();});$('realLocate').onclick=()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{const p=REAL_PRESETS[$('realPreset').value];realCenter={lat:p[0],lon:p[1]};realOwn={...realCenter};realMap?.setView([p[0],p[1]],p[2]);realRefreshOverlay()};$('realPreset').onchange=()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{const p=REAL_PRESETS[$('realPreset').value];realCenter={lat:p[0],lon:p[1]};realOwn={...realCenter};realMap?.setView([p[0],p[1]],p[2]);realRefreshOverlay()};$('realRadius').onchange=e/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} e Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>realSetRadius(e.target.value);$('realRadiusNumber').onchange=e/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} e Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>realSetRadius(e.target.value);$('realValidate').addEventListener('click',()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{if(realOwn&&Number.isFinite(realOwn.lat)&&Number.isFinite(realOwn.lon)){const dLon=(realOwn.lon-REAL_PRESETS[$('realPreset').value][1])*60*Math.cos(REAL_PRESETS[$('realPreset').value][0]*Math.PI/180);const dLat=(realOwn.lat-REAL_PRESETS[$('realPreset').value][0])*60;window.__realWorldBearing=(Math.atan2(dLon,dLat)*180/Math.PI+360)%360;}});$('realValidate').onclick=realValidate;$('routeGenKind').addEventListener('change',e/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} e Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>routeGenDefaults(e.target.value));/* Les commandes globales sont regroupées dans la barre supérieure; ces boutons ne sont pas des actions contextuelles. */
+if($('rainEditCancel'))$('rainEditCancel').onclick=closeRainEdit;if($('rainEditOk'))$('rainEditOk').onclick=closeRainEdit;if($('rainEditClose'))$('rainEditClose').onclick=closeRainEdit;$('realClose').onclick=closeReal;$('realModal').addEventListener('click',e/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} e Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{if(e.target===$('realModal'))closeReal();});$('realLocate').onclick=()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{const p=REAL_PRESETS[$('realPreset').value];realCenter={lat:p[0],lon:p[1]};realOwn={...realCenter};realMap?.setView([p[0],p[1]],p[2]);realRefreshOverlay()};$('realPreset').onchange=()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{const p=REAL_PRESETS[$('realPreset').value];realCenter={lat:p[0],lon:p[1]};realOwn={...realCenter};realMap?.setView([p[0],p[1]],p[2]);realRefreshOverlay()};$('realRadius').onchange=e/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} e Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>realSetRadius(e.target.value);$('realRadiusNumber').onchange=e/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} e Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>realSetRadius(e.target.value);$('realValidate').addEventListener('click',()/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * Aucun paramètre.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>{if(realOwn&&Number.isFinite(realOwn.lat)&&Number.isFinite(realOwn.lon)){const dLon=(realOwn.lon-REAL_PRESETS[$('realPreset').value][1])*60*Math.cos(REAL_PRESETS[$('realPreset').value][0]*Math.PI/180);const dLat=(realOwn.lat-REAL_PRESETS[$('realPreset').value][0])*60;window.__realWorldBearing=(Math.atan2(dLon,dLat)*180/Math.PI+360)%360;}});$('realValidate').onclick=realValidate;$('realCancelImport').onclick=realCancelImport;$('routeGenKind').addEventListener('change',e/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} e Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>routeGenDefaults(e.target.value));/* Les commandes globales sont regroupées dans la barre supérieure; ces boutons ne sont pas des actions contextuelles. */
 /* Ferme le panneau déroulant précédent dès qu’un résumé de la topbar est ouvert. */
 document.querySelectorAll('.toolbar-group').forEach(group=>{const summary=group.querySelector(':scope > summary');if(!summary)return;summary.addEventListener('click',()=>{if(!group.open)document.querySelectorAll('.toolbar-group[open]').forEach(other=>{if(other!==group)other.open=false;});});});
 /* Ferme les menus de la barre lorsqu’un clic est effectué hors de tout groupe de menu. */
@@ -4747,7 +5073,7 @@ window.addEventListener('keydown',function cancelActiveToolOnEscape(e){
   const editor=$('editor');if(editor)editor.style.cursor='';
   if($('hint'))$('hint').textContent='Clic vide : ajouter · glisser : déplacer · double-clic balise : éditer';
   const menu=$('menu');if(menu)menu.classList.add('hidden');draw();e.preventDefault();e.stopPropagation();
-},true);window.__RADAR_DEBUG={get ships(){return clone(E.ships)},applyEdit,exportData,recalcRouteWaypoint,routePointHit,get mode(){return dstMode?'dst':coastMode?'coast':'idle'},get shapes(){return E.coastShapes.length},get view(){return clone(view)},get state(){return {mode:this.mode,shapes:this.shapes,view:this.view,ships:E.ships.length,coastShapes:clone(E.coastShapes),dsts:clone(E.dsts)}}, dstInfo, normalizeDST,dstHit,dstHandles,finishDraft,pointInPolygon,pointInRotatedRect,exportData,realSimplify,realJoinWays,realRingsToShapes,realProject,realBbox};
+},true);window.__RADAR_DEBUG={get ships(){return clone(E.ships)},applyEdit,exportData,recalcRouteWaypoint,routePointHit,get mode(){return dstMode?'dst':coastMode?'coast':'idle'},get shapes(){return E.coastShapes.length},get view(){return clone(view)},get state(){return {mode:this.mode,shapes:this.shapes,view:this.view,ships:E.ships.length,coastShapes:clone(E.coastShapes),dsts:clone(E.dsts)}}, dstInfo, normalizeDST,dstHit,dstHandles,finishDraft,pointInPolygon,pointInRotatedRect,exportData,realSimplify,realJoinWays,realRingsToShapes,realProject,realBbox,realValidateCoastShapes,realMvtVectorShapes};
 /* Révision 2026-10 : retrait de l'ancienne fenêtre de dégradation et de son action de menu. */
 
 try{const s=localStorage.getItem('radar-exercice-v19')||localStorage.getItem('radar-exercice-v14')||localStorage.getItem('radar-exercice-v12')||localStorage.getItem('radar-exercice-v11');if(s){const raw=JSON.parse(s);E=normalize(raw);if(Array.isArray(raw.coastShapes)&&raw.coastShapes.length&&(!E.coastShapes||!E.coastShapes.length)){E.coastShapes=raw.coastShapes.map(s/**  * Rôle : fonction callback anonyme (flèche); voir le contexte de définition pour l’opération précise.  * Paramètres :  * @param {*} s Paramètre transmis par l’appelant.  * Appelant : callback d’expression; appel par le code qui détient ou invoque la fonction.  */ =>clone(s));}}}catch(_){} loadGeneratorState();exerciseStart=clone(E);view={x:E.own.x,y:E.own.y,zoom:1};draw();
@@ -5860,5 +6186,49 @@ ajouterCroixFermetureFenetres();
 
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+<style id="real-modal-fit-v11">
+/* v11: modal compact, deux colonnes sans aucun conteneur défilant. */
+#realModal{padding:8px;overflow:hidden}
+#realModal .real-card{width:min(900px,100%);height:min(720px,calc(100vh - 16px));max-height:calc(100vh - 16px);overflow:hidden}
+#realModal .real-head{flex:0 0 auto;min-height:38px;padding:6px 9px;gap:5px}
+#realModal .real-layout{grid-template-columns:minmax(0,1.35fr) minmax(270px,.9fr);gap:9px;flex:1 1 0;min-height:0;padding:8px;overflow:hidden}
+#realModal .real-map-panel{gap:5px;min-height:0}
+#realModal .real-map-controls{gap:6px}
+#realModal .real-map-controls label,#realModal .real-basemap-control{gap:2px;font-size:10px}
+#realModal .real-map-controls select,#realModal .real-basemap-control select{min-height:26px;height:26px;padding-block:2px;font-size:10px}
+#realModal .real-map{min-height:0;height:min(52vh,360px);flex:1 1 auto}
+#realModal .real-options-panel{gap:6px;overflow:hidden;padding:0 2px}
+#realModal .real-import-options{gap:4px;padding:5px 6px;font-size:10px}
+#realModal .real-import-options .real-mode-card{padding:5px;gap:5px;line-height:1.18}
+#realModal .real-mode-card span,#realModal .real-beacon-option span{gap:1px}
+#realModal .real-mode-card small,#realModal .real-beacon-option small{font-size:9px;line-height:1.2}
+#realModal .real-import-options .real-beacon-option{padding-top:4px;gap:5px}
+#realModal .real-tool-actions{gap:4px}
+#realModal .real-tool-actions button{min-height:27px;padding:4px 6px;font-size:10px;white-space:nowrap}
+#realModal .real-progress{gap:3px;font-size:9px}
+#realModal .real-progress>div{grid-template-columns:64px minmax(55px,1fr) minmax(100px,auto);gap:4px}
+#realModal .real-progress progress{height:8px}
+#realModal .real-progress small{font-size:8px;white-space:nowrap}
+#realModal .real-zone-record{font-size:9px;line-height:1.2;max-height:48px;overflow:hidden}
+#realModal .real-foot{flex:0 0 auto;padding:6px 8px;gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+#realModal .real-foot small{font-size:9px;line-height:1.2;min-width:0}
+#realModal .real-foot-actions button{min-height:29px;padding:4px 8px}
+@media(max-width:700px){
+ #realModal .real-card{width:min(100%,560px);height:calc(100vh - 16px);max-height:calc(100vh - 16px)}
+ #realModal .real-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(120px,27vh) minmax(0,1fr);gap:5px;padding:6px;overflow:hidden}
+ #realModal .real-map-panel{min-height:0}
+ #realModal .real-map{height:auto;min-height:0;flex:1 1 0}
+ #realModal .real-options-panel{overflow:hidden;gap:4px}
+ #realModal .real-mode-cards{gap:4px}
+ #realModal .real-foot{grid-template-columns:minmax(0,1fr) auto;gap:4px 6px}
+ #realModal .real-foot small{grid-column:1/-1}
+ #realModal .real-foot .real-status{grid-column:1}
+ #realModal .real-foot-actions{grid-column:2}
+}
+body.phone #realModal:not(.hidden)>.real-card{width:min(100%,560px)!important;height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important}
+body.phone #realModal:not(.hidden)>.real-card>.real-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(120px,27dvh) minmax(0,1fr)!important;overflow:hidden!important;padding:6px!important;gap:5px!important}
+body.phone #realModal:not(.hidden) .real-map-panel{flex:initial!important;min-height:0!important}
+body.phone #realModal:not(.hidden) .real-map{flex:1 1 0!important;min-height:0!important}
+body.phone #realModal:not(.hidden) .real-options-panel{flex:initial!important;overflow:hidden!important}
+</style>
 </body></html>
